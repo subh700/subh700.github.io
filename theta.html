@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theta · TSF Hub</title>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+<!--sx:head-->
+<meta name="description" content="A deceptively simple method that won the M3 forecasting competition: split the series into a long-term trend line and a curvature-boosted line, forecast each, and average.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Theta">
+<meta property="og:description" content="A deceptively simple method that won the M3 forecasting competition: split the series into a long-term trend line and a curvature-boosted line, forecast each, and average.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/theta.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/theta.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js?v=98553309" defer></script>
+<script src="assets/site.js?v=093b9f64" defer></script>
+<!--/sx:head-->
+</head>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
+        </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+<!-- generated by tools/build_site.py from tools/model_pages.py: edit the content there -->
+<main class="sx-wrap mp">
+  <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="models.html">Model library</a><span>/</span><a href="models.html#classical">Classical & statistical</a><span>/</span>Theta</nav>
+  <header class="mp-hero">
+    <div class="sx-chips"><span class="sx-chip">Classical & statistical</span><span class="sx-chip sx-chip--amber">2000</span><span class="sx-chip sx-chip--plain">Smoothing</span><span class="sx-chip sx-chip--plain">Univariate</span></div>
+    <h1 class="sx-h1">Theta</h1>
+    <p class="mp-full">The Theta method</p>
+    <p class="sx-lead">A deceptively simple method that won the M3 forecasting competition: split the series into a long-term trend line and a curvature-boosted line, forecast each, and average.</p>
+  </header>
+  <div class="mp-grid">
+    <article class="prose mp-body">
+      <h2 id="overview">Overview</h2>
+      <p>Theta decomposes a (deseasonalised) series into “theta lines”. The \(\theta=0\) line is the straight linear trend; the \(\theta=2\) line doubles the local curvature. The trend line is extrapolated, the \(\theta=2\) line is forecast with simple exponential smoothing, and the two forecasts are combined.</p>
+<p>Hyndman &amp; Billah later showed the standard Theta method is equivalent to <b>simple exponential smoothing with drift</b>, where the drift is half the slope of the linear trend. That explains why it works so well: it blends a stable long-run trend with an adaptive level.</p>
+      <h2 id="how">How it works</h2>
+      <p>A theta line keeps the mean and slope of the data but scales its second differences:</p>
+\[\nabla^2 Z_t(\theta)=\theta\,\nabla^2 y_t\]
+<p>In its SES-with-drift form, with \(\tilde y_{T+h|T}\) the SES forecast (smoothing parameter \(\alpha\)) and \(\hat b_0\) the slope of a fitted linear trend:</p>
+\[\hat y_{T+h|T}=\tilde y_{T+h|T}+\tfrac{1}{2}\hat b_0\left[h-1+\frac{1}{\alpha}-\frac{(1-\alpha)^T}{\alpha}\right]\]
+<p>Seasonal data is first deseasonalised (classical multiplicative decomposition) and the seasonality re-applied to the forecast.</p>
+      <h2 id="when">When to use it</h2>
+      <div class="mp-two">
+        <div class="mp-yes"><h3>Use it for</h3><ul><li>Monthly or quarterly business series with trend</li><li>Large batches of series where speed matters</li><li>A strong statistical benchmark beyond naive</li></ul></div>
+        <div class="mp-no"><h3>Avoid it for</h3><ul><li>Series with several seasonal cycles (use TBATS or MSTL)</li><li>Problems that need external regressors</li></ul></div>
+      </div>
+      <h2 id="params">Key settings</h2>
+      <div style="overflow-x:auto"><table class="sx-table"><thead><tr><th>Setting</th><th>What it controls</th><th>Typical value</th></tr></thead><tbody><tr><td><code>period</code></td><td>Season length used for deseasonalising</td><td>12 for monthly</td></tr><tr><td><code>deseasonalize</code></td><td>Remove seasonality before fitting</td><td>True when seasonal</td></tr><tr><td><code>theta</code></td><td>Weight on the curvature line (2 = classic Theta)</td><td>2</td></tr></tbody></table></div>
+      <h2 id="code">Python example</h2>
+      <div class="mp-codebar"><span class="sx-chip">✓ Tested: runs end to end</span><a class="sx-link" href="examples/theta.py" download>Download theta.py</a></div>
+      <div style="position:relative"><pre class="sx-code" id="code-block"><span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> statsmodels.tsa.forecasting.theta <span class="k">import</span> ThetaModel
+
+URL = <span class="s">&quot;https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv&quot;</span>
+y = pd.read_csv(URL, index_col=<span class="s">&quot;Month&quot;</span>, parse_dates=<span class="k">True</span>)[<span class="s">&quot;Passengers&quot;</span>].asfreq(<span class="s">&quot;MS&quot;</span>)
+train, test = y[:-<span class="n">12</span>], y[-<span class="n">12</span>:]
+
+<span class="c"># deseasonalize=True removes multiplicative seasonality before fitting, then puts it back</span>
+res = ThetaModel(train, period=<span class="n">12</span>, deseasonalize=<span class="k">True</span>, method=<span class="s">&quot;auto&quot;</span>).fit()
+print(<span class="s">&quot;SES alpha:&quot;</span>, round(res.params[<span class="s">&quot;alpha&quot;</span>], <span class="n">3</span>), <span class="s">&quot; trend slope b0:&quot;</span>, round(res.params[<span class="s">&quot;b0&quot;</span>], <span class="n">3</span>))
+
+forecast = res.forecast(<span class="n">12</span>)
+intervals = res.prediction_intervals(<span class="n">12</span>, alpha=<span class="n">0.2</span>)      <span class="c"># 80% interval</span>
+mae = (test - forecast).abs().mean()
+print(<span class="s">f&quot;</span><span class="s">MAE: </span>{mae:<span class="s">.1f</span>}<span class="s">&quot;</span>)
+print(pd.concat([forecast.rename(<span class="s">&quot;forecast&quot;</span>), intervals], axis=<span class="n">1</span>).head())
+</pre><button class="sx-copy" type="button" data-copy="#code-block">Copy code</button></div>
+      <h2 id="tips">Tips &amp; pitfalls</h2>
+      <ul><li>Try AutoTheta in statsforecast: it also tests optimised and dynamic Theta variants.</li><li>Theta assumes additive trend in the deseasonalised series; log-transform series with growing variance.</li><li>It is a great second baseline after seasonal naive.</li></ul>
+      <h2 id="refs">References</h2>
+      <ol class="mp-refs"><li>Assimakopoulos, V., &amp; Nikolopoulos, K. (2000). The theta model: a decomposition approach to forecasting. <i>International Journal of Forecasting, 16</i>(4), 521–530.</li><li>Hyndman, R. J., &amp; Billah, B. (2003). Unmasking the Theta method. <i>International Journal of Forecasting, 19</i>(2), 287–290.</li><li>Makridakis, S., &amp; Hibon, M. (2000). The M3-Competition: results, conclusions and implications. <i>International Journal of Forecasting, 16</i>(4), 451–476.</li></ol>
+    </article>
+    <aside class="mp-side">
+      <div class="sx-card mp-glance">
+        <h3 class="sx-h3">At a glance</h3>
+        <dl>
+          <dt>Best for</dt><dd>Fast, robust univariate forecasts; winner of the M3 competition</dd>
+          <dt>Introduced</dt><dd>2000 · Assimakopoulos &amp; Nikolopoulos (2000)</dd>
+          <dt>Data needed</dt><dd>Small (hundreds of points)</dd>
+          <dt>Multivariate</dt><dd><span class="cap cap--no">✗ No</span></dd>
+          <dt>External inputs</dt><dd><span class="cap cap--no">✗ No</span></dd>
+          <dt>Prediction intervals</dt><dd><span class="cap cap--yes">✓ Yes</span></dd>
+          <dt>Interpretable</dt><dd><span class="cap cap--yes">✓ Yes</span></dd>
+          <dt>Libraries</dt><dd>statsmodels (ThetaModel), statsforecast (Theta, AutoTheta)</dd>
+        </dl>
+      </div>
+      <nav class="sx-card mp-toc" aria-label="On this page"><h3 class="sx-h3">On this page</h3><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#when">When to use it</a><a href="#params">Key settings</a><a href="#code">Python example</a><a href="#tips">Tips &amp; pitfalls</a><a href="#refs">References</a></nav>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=theta.html" style="width:100%;justify-content:center">Compare with other models</a>
+    </aside>
+  </div>
+</main>
+<!--sx:related-->
+<section class="sx-related" aria-label="Related models">
+  <div class="sx-wrap">
+    <div class="sx-related__head"><div><span class="sx-eyebrow">Classical & statistical</span><h2 class="sx-h2" style="font-size:26px">Related models</h2></div>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=theta.html">Compare side by side →</a></div>
+    <div class="sx-grid sx-grid--4"><a class="sx-card sx-related__card" href="tbats.html"><b>TBATS</b><span>An exponential-smoothing state-space model built for complex seasonality: hourly data with…</span></a><a class="sx-card sx-related__card" href="var.html"><b>VAR</b><span>Forecasting Interdependent Time Series</span></a><a class="sx-card sx-related__card" href="SARIMAX.html"><b>SARIMAX</b><span>Seasonal AutoRegressive Integrated Moving Average with eXogenous Regressors</span></a><a class="sx-card sx-related__card" href="vecm.html"><b>VECM</b><span>When non-stationary series move together in the long run, such as GDP and consumption or pairs…</span></a></div>
+    <div class="sx-related__nav"><a class="sx-related__pn" href="tbats.html"><small>← Previous</small>TBATS</a><a class="sx-related__pn" href="var.html" style="text-align:right"><small>Next →</small>VAR</a></div>
+  </div>
+</section>
+<!--/sx:related-->
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>

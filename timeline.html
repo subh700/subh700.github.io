@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline of forecasting models · TSF Hub</title>
+<!--sx:head-->
+<meta name="description" content="From Yule’s autoregression in 1927 to pretrained foundation models: every dated model in the hub, in the order it appeared.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Timeline of forecasting models">
+<meta property="og:description" content="From Yule’s autoregression in 1927 to pretrained foundation models: every dated model in the hub, in the order it appeared.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/timeline.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/timeline.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js?v=98553309" defer></script>
+<script src="assets/site.js?v=093b9f64" defer></script>
+<!--/sx:head-->
+</head>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
+        </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+
+<main>
+  <section class="sx-hero" style="padding-bottom:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Timeline</span>
+      <h1 class="sx-h1" style="font-size:clamp(36px,5vw,56px)">A century of <span class="sx-grad">forecasting models</span></h1>
+      <p class="sx-lead">From Yule’s autoregression in 1927 to pretrained foundation models: every dated model in the hub, in the order it appeared. Click any entry to read its guide.</p>
+      <div class="sx-filters" role="group" aria-label="Highlight a family" style="margin-top:22px">
+        <button class="sx-filter" type="button" data-tl="all" aria-pressed="true">All</button>
+        <button class="sx-filter" type="button" data-tl="classical" aria-pressed="false">Classical</button>
+        <button class="sx-filter" type="button" data-tl="ml" aria-pressed="false">Machine learning</button>
+        <button class="sx-filter" type="button" data-tl="deep" aria-pressed="false">Deep learning</button>
+        <button class="sx-filter" type="button" data-tl="transformer" aria-pressed="false">Transformers</button>
+        <button class="sx-filter" type="button" data-tl="hybrid" aria-pressed="false">Hybrids</button>
+        <button class="sx-filter" type="button" data-tl="frontier" aria-pressed="false">Foundation &amp; quantum</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:26px">
+    <div class="sx-wrap tl">
+<!--sx:timeline-->
+<div class="tl-hist" role="img" aria-label="Number of models introduced per decade"><div title="1920s: 2 models"><i style="height:13%"></i><span>1920s</span></div><div title="1960s: 2 models"><i style="height:13%"></i><span>1960s</span></div><div title="1970s: 3 models"><i style="height:20%"></i><span>1970s</span></div><div title="1980s: 4 models"><i style="height:27%"></i><span>1980s</span></div><div title="1990s: 3 models"><i style="height:20%"></i><span>1990s</span></div><div title="2000s: 9 models"><i style="height:60%"></i><span>2000s</span></div><div title="2010s: 10 models"><i style="height:67%"></i><span>2010s</span></div><div title="2020s: 15 models"><i style="height:100%"></i><span>2020s</span></div></div><p class="sx-muted" style="font-size:14px;margin:8px 0 0">48 dated models; hybrids and practitioner recipes without a single origin are left out.</p><section class="tl-decade" data-reveal><h2 class="tl-dec">1920s</h2><div class="tl-items"><a class="tl-item" href="AR.html" data-family="classical"><span class="tl-year">1927</span><span class="tl-body"><b>AR</b><small>Yule (1927) · Classical & statistical</small></span></a><a class="tl-item" href="MA.html" data-family="classical"><span class="tl-year">1927</span><span class="tl-body"><b>MA</b><small>Slutsky (1927) · Classical & statistical</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">1960s</h2><div class="tl-items"><a class="tl-item" href="holt_winters.html" data-family="classical"><span class="tl-year">1960</span><span class="tl-body"><b>Holt-Winters</b><small>Winters (1960) · Classical & statistical</small></span></a><a class="tl-item" href="kalman_filter.html" data-family="classical"><span class="tl-year">1960</span><span class="tl-body"><b>Kalman Filter</b><small>Kalman (1960) · Classical & statistical</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">1970s</h2><div class="tl-items"><a class="tl-item" href="ARIMA.html" data-family="classical"><span class="tl-year">1970</span><span class="tl-body"><b>ARIMA</b><small>Box &amp; Jenkins (1970) · Classical & statistical</small></span></a><a class="tl-item" href="SARIMAX.html" data-family="classical"><span class="tl-year">1970</span><span class="tl-body"><b>SARIMAX</b><small>Box &amp; Jenkins (1970) · Classical & statistical</small></span></a><a class="tl-item" href="croston.html" data-family="classical"><span class="tl-year">1972</span><span class="tl-body"><b>Croston</b><small>Croston (1972) · Classical & statistical</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">1980s</h2><div class="tl-items"><a class="tl-item" href="var.html" data-family="classical"><span class="tl-year">1980</span><span class="tl-body"><b>VAR</b><small>Sims (1980) · Classical & statistical</small></span></a><a class="tl-item" href="arima_garch.html" data-family="classical"><span class="tl-year">1986</span><span class="tl-body"><b>ARIMA-GARCH</b><small>Bollerslev (1986) + Box-Jenkins · Classical & statistical</small></span></a><a class="tl-item" href="garch.html" data-family="classical"><span class="tl-year">1986</span><span class="tl-body"><b>GARCH</b><small>Bollerslev (1986) · Classical & statistical</small></span></a><a class="tl-item" href="vecm.html" data-family="classical"><span class="tl-year">1987</span><span class="tl-body"><b>VECM</b><small>Engle &amp; Granger (1987) · Classical & statistical</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">1990s</h2><div class="tl-items"><a class="tl-item" href="stacking_ensemble.html" data-family="ml"><span class="tl-year">1992</span><span class="tl-body"><b>Stacking Ensemble</b><small>Wolpert (1992) · Machine learning</small></span></a><a class="tl-item" href="svr.html" data-family="ml"><span class="tl-year">1996</span><span class="tl-body"><b>SVR</b><small>Drucker et al. (1996) · Machine learning</small></span></a><a class="tl-item" href="LSTM.html" data-family="deep"><span class="tl-year">1997</span><span class="tl-body"><b>LSTM</b><small>Hochreiter &amp; Schmidhuber (1997) · Deep learning</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">2000s</h2><div class="tl-items"><a class="tl-item" href="theta.html" data-family="classical"><span class="tl-year">2000</span><span class="tl-body"><b>Theta</b><small>Assimakopoulos &amp; Nikolopoulos (2000) · Classical & statistical</small></span></a><a class="tl-item" href="gradient_boosting_regressor.html" data-family="ml"><span class="tl-year">2001</span><span class="tl-body"><b>Gradient Boosting</b><small>Friedman (2001) · Machine learning</small></span></a><a class="tl-item" href="random_forest.html" data-family="ml"><span class="tl-year">2001</span><span class="tl-body"><b>Random Forest</b><small>Breiman (2001) · Machine learning</small></span></a><a class="tl-item" href="ETS.html" data-family="classical"><span class="tl-year">2002</span><span class="tl-body"><b>ETS</b><small>Hyndman et al. (2002) · Classical & statistical</small></span></a><a class="tl-item" href="arima_lstm.html" data-family="hybrid"><span class="tl-year">2003</span><span class="tl-body"><b>ARIMA-LSTM</b><small>Zhang (2003): ARIMA + neural net hybrid · Hybrids & ensembles</small></span></a><a class="tl-item" href="biLSTM.html" data-family="deep"><span class="tl-year">2005</span><span class="tl-body"><b>BiLSTM</b><small>Graves &amp; Schmidhuber (2005) · Deep learning</small></span></a><a class="tl-item" href="conformal.html" data-family="ml"><span class="tl-year">2005</span><span class="tl-body"><b>Conformal prediction</b><small>Vovk, Gammerman &amp; Shafer (2005) · Machine learning</small></span></a><a class="tl-item" href="elastic_net.html" data-family="ml"><span class="tl-year">2005</span><span class="tl-body"><b>Elastic Net</b><small>Zou &amp; Hastie (2005) · Machine learning</small></span></a><a class="tl-item" href="gaussian_process.html" data-family="ml"><span class="tl-year">2006</span><span class="tl-body"><b>Gaussian process</b><small>Rasmussen &amp; Williams (2006) · Machine learning</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">2010s</h2><div class="tl-items"><a class="tl-item" href="tbats.html" data-family="classical"><span class="tl-year">2011</span><span class="tl-body"><b>TBATS</b><small>De Livera, Hyndman &amp; Snyder (2011) · Classical & statistical</small></span></a><a class="tl-item" href="gru.html" data-family="deep"><span class="tl-year">2014</span><span class="tl-body"><b>GRU</b><small>Cho et al. (2014) · Deep learning</small></span></a><a class="tl-item" href="wavenet.html" data-family="deep"><span class="tl-year">2016</span><span class="tl-body"><b>WaveNet</b><small>van den Oord et al. (2016) · Deep learning</small></span></a><a class="tl-item" href="xgboost.html" data-family="ml"><span class="tl-year">2016</span><span class="tl-body"><b>XGBoost</b><small>Chen &amp; Guestrin (2016) · Machine learning</small></span></a><a class="tl-item" href="lightgbm.html" data-family="ml"><span class="tl-year">2017</span><span class="tl-body"><b>LightGBM</b><small>Ke et al. (2017) · Machine learning</small></span></a><a class="tl-item" href="transformer.html" data-family="transformer"><span class="tl-year">2017</span><span class="tl-body"><b>Transformer</b><small>Vaswani et al. (2017) · Transformers</small></span></a><a class="tl-item" href="catboost.html" data-family="ml"><span class="tl-year">2018</span><span class="tl-body"><b>CatBoost</b><small>Prokhorenkova et al. (2018) · Machine learning</small></span></a><a class="tl-item" href="dssm.html" data-family="deep"><span class="tl-year">2018</span><span class="tl-body"><b>Deep State Space (DSSM)</b><small>Rangapuram et al. (2018) · Deep learning</small></span></a><a class="tl-item" href="Prophet.html" data-family="classical"><span class="tl-year">2018</span><span class="tl-body"><b>Prophet</b><small>Taylor &amp; Letham (2018) · Classical & statistical</small></span></a><a class="tl-item" href="tcn.html" data-family="deep"><span class="tl-year">2018</span><span class="tl-body"><b>TCN</b><small>Bai, Kolter &amp; Koltun (2018) · Deep learning</small></span></a></div></section><section class="tl-decade" data-reveal><h2 class="tl-dec">2020s</h2><div class="tl-items"><a class="tl-item" href="deepar.html" data-family="deep"><span class="tl-year">2020</span><span class="tl-body"><b>DeepAR</b><small>Salinas et al. (2020) · Deep learning</small></span></a><a class="tl-item" href="n_beats.html" data-family="deep"><span class="tl-year">2020</span><span class="tl-body"><b>N-BEATS</b><small>Oreshkin et al. (2020) · Deep learning</small></span></a><a class="tl-item" href="autoformer.html" data-family="transformer"><span class="tl-year">2021</span><span class="tl-body"><b>Autoformer</b><small>Wu et al. (2021) · Transformers</small></span></a><a class="tl-item" href="informer.html" data-family="transformer"><span class="tl-year">2021</span><span class="tl-body"><b>Informer</b><small>Zhou et al. (2021) · Transformers</small></span></a><a class="tl-item" href="neural_prophet.html" data-family="hybrid"><span class="tl-year">2021</span><span class="tl-body"><b>NeuralProphet</b><small>Triebe et al. (2021) · Hybrids & ensembles</small></span></a><a class="tl-item" href="tft.html" data-family="transformer"><span class="tl-year">2021</span><span class="tl-body"><b>Temporal Fusion Transformer</b><small>Lim et al. (2021) · Transformers</small></span></a><a class="tl-item" href="fedformer.html" data-family="transformer"><span class="tl-year">2022</span><span class="tl-body"><b>FEDformer</b><small>Zhou et al. (2022) · Transformers</small></span></a><a class="tl-item" href="quantum_ml.html" data-family="frontier"><span class="tl-year">2022</span><span class="tl-body"><b>Quantum ML</b><small>Chen, Yoo &amp; Fang (2022): QLSTM · Foundation & quantum</small></span></a><a class="tl-item" href="dlinear.html" data-family="deep"><span class="tl-year">2023</span><span class="tl-body"><b>DLinear</b><small>Zeng et al. (2023) · Deep learning</small></span></a><a class="tl-item" href="nhits.html" data-family="deep"><span class="tl-year">2023</span><span class="tl-body"><b>N-HiTS</b><small>Challu et al. (2023) · Deep learning</small></span></a><a class="tl-item" href="patchtst.html" data-family="transformer"><span class="tl-year">2023</span><span class="tl-body"><b>PatchTST</b><small>Nie et al. (2023) · Transformers</small></span></a><a class="tl-item" href="tide.html" data-family="deep"><span class="tl-year">2023</span><span class="tl-body"><b>TiDE</b><small>Das et al. (2023) · Deep learning</small></span></a><a class="tl-item" href="timesnet.html" data-family="deep"><span class="tl-year">2023</span><span class="tl-body"><b>TimesNet</b><small>Wu et al. (2023) · Deep learning</small></span></a><a class="tl-item" href="foundation_models.html" data-family="frontier"><span class="tl-year">2024</span><span class="tl-body"><b>Foundation models</b><small>Chronos, TimesFM, Moirai (2024) · Foundation & quantum</small></span></a><a class="tl-item" href="itransformer.html" data-family="transformer"><span class="tl-year">2024</span><span class="tl-body"><b>iTransformer</b><small>Liu et al. (2024) · Transformers</small></span></a></div></section>
+<!--/sx:timeline-->
+    </div>
+  </section>
+</main>
+
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-tl]"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".tl-item"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-tl");
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      items.forEach(function (it) { it.classList.toggle("dim", f !== "all" && it.getAttribute("data-family") !== f); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

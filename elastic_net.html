@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=139c9a5f">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
 <script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<script src="assets/site-data.js?v=5ec7c771" defer></script>
+<script src="assets/site-data.js?v=98553309" defer></script>
 <script src="assets/site.js?v=093b9f64" defer></script>
 <!--/sx:head-->
 </head>
@@ -52,6 +52,7 @@
           <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
           <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
           <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
         </div>
       </div>
       <div class="sx-drop">
@@ -245,4 +246,48 @@ plt.show()
                     <h2>Dependencies & Resources</h2>
                     <p><strong>Dependencies:</strong> <code>pandas</code>, <code>numpy</code>, <code>scikit-learn</code>, <code>matplotlib</code> (for plotting).</p>
                     <ul class="list-disc list-inside space-y-2">
-                        <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html" target="_bl
+                        <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html" target="_blank" rel="noopener">scikit-learn: ElasticNet</a></li>
+                        <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNetCV.html" target="_blank" rel="noopener">scikit-learn: ElasticNetCV (tunes alpha and l1_ratio with cross-validation)</a></li>
+                        <li>Zou, H., &amp; Hastie, T. (2005). Regularization and variable selection via the elastic net. <i>Journal of the Royal Statistical Society: Series B, 67</i>(2), 301–320.</li>
+                    </ul>
+</section></article></div></main>
+<!--sx:related-->
+<section class="sx-related" aria-label="Related models">
+  <div class="sx-wrap">
+    <div class="sx-related__head"><div><span class="sx-eyebrow">Machine learning</span><h2 class="sx-h2" style="font-size:26px">Related models</h2></div>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=elastic_net.html">Compare side by side →</a></div>
+    <div class="sx-grid sx-grid--4"><a class="sx-card sx-related__card" href="conformal.html"><b>Conformal prediction</b><span>Wrap any point forecaster, whether boosting, neural net or anything else, in prediction…</span></a><a class="sx-card sx-related__card" href="gaussian_process.html"><b>Gaussian process</b><span>A Bayesian, non-parametric model: describe what the series looks like (smooth trend, yearly…</span></a><a class="sx-card sx-related__card" href="catboost.html"><b>CatBoost</b><span>Gradient boosting that handles categorical features natively and resists overfitting with…</span></a><a class="sx-card sx-related__card" href="gradient_boosting_regressor.html"><b>Gradient Boosting</b><span>Powerful Ensemble for Regression</span></a></div>
+    <div class="sx-related__nav"><a class="sx-related__pn" href="conformal.html"><small>← Previous</small>Conformal prediction</a><a class="sx-related__pn" href="gaussian_process.html" style="text-align:right"><small>Next →</small>Gaussian process</a></div>
+  </div>
+</section>
+<!--/sx:related-->
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>

@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=139c9a5f">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
 <script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<script src="assets/site-data.js?v=5ec7c771" defer></script>
+<script src="assets/site-data.js?v=98553309" defer></script>
 <script src="assets/site.js?v=093b9f64" defer></script>
 <!--/sx:head-->
 </head>
@@ -52,6 +52,7 @@
           <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
           <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
           <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
         </div>
       </div>
       <div class="sx-drop">
@@ -201,12 +202,67 @@ echo "PatchTST training script executed. Check './result.txt' or specified outpu
                         </code></pre>
                     </div>
 
-                    <h3>TensorFlow Example (Conceptual - via HuggingFace Transformers)</h3>
-                    <p>While the original PatchTST implementation is in PyTorch, HuggingFace provides a TensorFlow version within its Transformers library. This allows for a more direct TensorFlow usage.</p>
+                    <h3>Ready-to-run example with neuralforecast</h3>
+                    <p>The quickest way to train PatchTST in Python is the <code>neuralforecast</code> implementation (PyTorch). Data must be in long format with <code>unique_id</code>, <code>ds</code> and <code>y</code> columns.</p>
                     <div class="code-block my-4">
-                        <pre class="bg-yellow-100 rounded p-4 text-sm mb-2 overflow-x-auto"><code class="language-python">
-import tensorflow as tf
-import numpy as np
+                        <pre class="bg-yellow-100 rounded p-4 text-sm mb-2 overflow-x-auto"><code class="language-python"># pip install neuralforecast
 import pandas as pd
-from transformers import TFPatchTSTForPrediction, PatchTSTConfig
-import matplotlib.pyplot as plt
+from neuralforecast import NeuralForecast
+from neuralforecast.models import PatchTST
+
+URL = "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv"
+raw = pd.read_csv(URL, parse_dates=["date"])
+df = raw.rename(columns={"date": "ds", "OT": "y"}).assign(unique_id="ETTh1")[["unique_id", "ds", "y"]]
+train, test = df.iloc[:-96], df.iloc[-96:]
+
+# 336-hour look-back split into patches of 16 steps with stride 8
+model = PatchTST(h=96, input_size=336, patch_len=16, stride=8,
+                 scaler_type="standard", max_steps=1000, random_seed=1)
+nf = NeuralForecast(models=[model], freq="h")
+nf.fit(df=train)
+fc = nf.predict()
+print("MAE:", abs(test["y"].values - fc["PatchTST"].values).mean())
+</code></pre>
+                    </div>
+                    <p>See also <a href="itransformer.html">iTransformer</a>, which tokenises whole variables instead of patches, and <a href="dlinear.html">DLinear</a>, a strong linear baseline for the same benchmarks.</p>
+</section></article></div></main>
+<!--sx:related-->
+<section class="sx-related" aria-label="Related models">
+  <div class="sx-wrap">
+    <div class="sx-related__head"><div><span class="sx-eyebrow">Transformers</span><h2 class="sx-h2" style="font-size:26px">Related models</h2></div>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=patchtst.html">Compare side by side →</a></div>
+    <div class="sx-grid sx-grid--4"><a class="sx-card sx-related__card" href="itransformer.html"><b>iTransformer</b><span>Flip the Transformer: make each variable’s whole history one token, so attention learns…</span></a><a class="sx-card sx-related__card" href="tft.html"><b>Temporal Fusion Transformer</b><span>Interpretable Multi-Horizon Time Series Forecasting</span></a><a class="sx-card sx-related__card" href="informer.html"><b>Informer</b><span>Beyond Efficient Transformer for Long Sequence Time-Series Forecasting</span></a><a class="sx-card sx-related__card" href="transformer.html"><b>Transformer</b><span>Attention Is All You Need</span></a></div>
+    <div class="sx-related__nav"><a class="sx-related__pn" href="itransformer.html"><small>← Previous</small>iTransformer</a><a class="sx-related__pn" href="tft.html" style="text-align:right"><small>Next →</small>Temporal Fusion Transformer</a></div>
+  </div>
+</section>
+<!--/sx:related-->
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>

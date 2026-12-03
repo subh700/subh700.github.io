@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://subh700.github.io/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://subh700.github.io/research.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://subh700.github.io/models.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://subh700.github.io/learn.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://subh700.github.io/multi-view.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/AR.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/ARIMA.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/Concepts.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -20,31 +16,53 @@
   <url><loc>https://subh700.github.io/autoformer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/biGRU.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/biLSTM.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/catboost.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/cnn_lstm.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/comparison.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/conformal.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/croston.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/deepar.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/dlinear.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/dssm.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/elastic_net.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/fedformer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/forecast-simulator.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/foundation_models.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/garch.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/gaussian_process.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/gradient_boosting_regressor.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/gru.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/holt_winters.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/informer.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/itransformer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/kalman_filter.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/learn.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/lightgbm.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/models.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/multi-view.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/n_beats.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/naive.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/neural_prophet.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/nhits.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/patchtst.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/prophet_lstm.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/prophet_xgboost.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/quantum_ml.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/random_forest.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/research.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/stacking_ensemble.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/svr.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/tbats.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/tcn.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/tft.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/theta.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/tide.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/time-series-plots.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/timeline.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/timesnet.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/transformer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/var.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://subh700.github.io/vecm.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/wavenet.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/wavenet_rnn_hybrid.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://subh700.github.io/xgboost.html</loc><lastmod>2026-12-03</lastmod></url>

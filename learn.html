@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=139c9a5f">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
 <script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
-<script src="assets/site-data.js?v=5ec7c771" defer></script>
+<script src="assets/site-data.js?v=98553309" defer></script>
 <script src="assets/site.js?v=093b9f64" defer></script>
 <!--/sx:head-->
 </head>
@@ -57,6 +57,7 @@
           <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
           <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
           <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
         </div>
       </div>
       <div class="sx-drop">
@@ -98,27 +99,32 @@
       <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
         <h3 class="sx-h3">Build classical baselines</h3>
         <p>Fit smoothing and ARIMA-family models first. They’re fast, interpretable and often hard to beat on short or strongly seasonal series. Every fancier model should be compared against them.</p>
-        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="AR.html">AR</a><a class="sx-chip" href="MA.html">MA</a><a class="sx-chip" href="ARIMA.html">ARIMA</a><a class="sx-chip" href="SARIMAX.html">SARIMAX</a><a class="sx-chip" href="ETS.html">ETS</a><a class="sx-chip" href="holt_winters.html">Holt-Winters</a><a class="sx-chip" href="Prophet.html">Prophet</a></div>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--amber" href="naive.html">Naive baselines</a><a class="sx-chip" href="AR.html">AR</a><a class="sx-chip" href="MA.html">MA</a><a class="sx-chip" href="ARIMA.html">ARIMA</a><a class="sx-chip" href="SARIMAX.html">SARIMAX</a><a class="sx-chip" href="ETS.html">ETS</a><a class="sx-chip" href="holt_winters.html">Holt-Winters</a><a class="sx-chip" href="theta.html">Theta</a><a class="sx-chip" href="tbats.html">TBATS</a><a class="sx-chip" href="Prophet.html">Prophet</a></div>
       </div></div>
       <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
         <h3 class="sx-h3">Reframe forecasting as supervised learning</h3>
         <p>Turn the series into a table of lags, rolling statistics and calendar features, then use tree ensembles or regularised regression. Great when you have many external drivers.</p>
-        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="random_forest.html">Random forest</a><a class="sx-chip" href="xgboost.html">XGBoost</a><a class="sx-chip" href="lightgbm.html">LightGBM</a><a class="sx-chip" href="svr.html">SVR</a><a class="sx-chip" href="elastic_net.html">Elastic net</a></div>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="random_forest.html">Random forest</a><a class="sx-chip" href="xgboost.html">XGBoost</a><a class="sx-chip" href="lightgbm.html">LightGBM</a><a class="sx-chip" href="catboost.html">CatBoost</a><a class="sx-chip" href="svr.html">SVR</a><a class="sx-chip" href="elastic_net.html">Elastic net</a><a class="sx-chip" href="gaussian_process.html">Gaussian process</a><a class="sx-chip sx-chip--amber" href="conformal.html">Conformal intervals</a></div>
       </div></div>
       <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
         <h3 class="sx-h3">Learn sequence models</h3>
         <p>Recurrent and convolutional networks learn their own features from raw windows. Use them when you have enough history, or many related series to train on together.</p>
-        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="LSTM.html">LSTM</a><a class="sx-chip" href="gru.html">GRU</a><a class="sx-chip" href="biLSTM.html">BiLSTM</a><a class="sx-chip" href="tcn.html">TCN</a><a class="sx-chip" href="n_beats.html">N-BEATS</a><a class="sx-chip" href="deepar.html">DeepAR</a></div>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="LSTM.html">LSTM</a><a class="sx-chip" href="gru.html">GRU</a><a class="sx-chip" href="biLSTM.html">BiLSTM</a><a class="sx-chip" href="cnn_lstm.html">CNN-LSTM</a><a class="sx-chip" href="tcn.html">TCN</a><a class="sx-chip" href="n_beats.html">N-BEATS</a><a class="sx-chip" href="nhits.html">N-HiTS</a><a class="sx-chip" href="dlinear.html">DLinear</a><a class="sx-chip" href="tide.html">TiDE</a><a class="sx-chip" href="timesnet.html">TimesNet</a><a class="sx-chip" href="deepar.html">DeepAR</a></div>
       </div></div>
       <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
         <h3 class="sx-h3">Go long-horizon with Transformers</h3>
         <p>Attention-based models shine on long histories and long forecast horizons. Watch the compute cost, and always benchmark against a simple baseline.</p>
-        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="transformer.html">Transformer</a><a class="sx-chip sx-chip--violet" href="informer.html">Informer</a><a class="sx-chip sx-chip--violet" href="autoformer.html">Autoformer</a><a class="sx-chip sx-chip--violet" href="fedformer.html">FEDformer</a><a class="sx-chip sx-chip--violet" href="patchtst.html">PatchTST</a><a class="sx-chip sx-chip--violet" href="tft.html">TFT</a></div>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="transformer.html">Transformer</a><a class="sx-chip sx-chip--violet" href="informer.html">Informer</a><a class="sx-chip sx-chip--violet" href="autoformer.html">Autoformer</a><a class="sx-chip sx-chip--violet" href="fedformer.html">FEDformer</a><a class="sx-chip sx-chip--violet" href="patchtst.html">PatchTST</a><a class="sx-chip sx-chip--violet" href="itransformer.html">iTransformer</a><a class="sx-chip sx-chip--violet" href="tft.html">TFT</a></div>
       </div></div>
       <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
         <h3 class="sx-h3">Combine models</h3>
         <p>Let a linear model capture the structure and a learner model the residuals, stack several forecasters, or fuse multiple views of the same series.</p>
         <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="arima_lstm.html">ARIMA-LSTM</a><a class="sx-chip sx-chip--violet" href="prophet_xgboost.html">Prophet-XGBoost</a><a class="sx-chip sx-chip--violet" href="stacking_ensemble.html">Stacking</a><a class="sx-chip sx-chip--amber" href="multi-view.html">Multi-view learning</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Explore the frontier</h3>
+        <p>Pretrained foundation models forecast new series zero-shot; quantum circuits are an open research question. Benchmark both against everything above.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="foundation_models.html">Foundation models</a><a class="sx-chip sx-chip--violet" href="quantum_ml.html">Quantum ML</a><a class="sx-chip sx-chip--plain" href="timeline.html">Timeline of models</a></div>
       </div></div>
     </div>
   </section>
@@ -132,13 +138,17 @@
         <table class="sx-table">
           <thead><tr><th>Your situation</th><th>Start with</th><th>Then try</th></tr></thead>
           <tbody>
-            <tr><td><b>Short series</b> (a few hundred points) with clear trend or seasonality</td><td><a class="sx-link" href="ETS.html">ETS</a>, <a class="sx-link" href="holt_winters.html">Holt-Winters</a>, <a class="sx-link" href="ARIMA.html">ARIMA</a></td><td><a class="sx-link" href="SARIMAX.html">SARIMAX</a>, <a class="sx-link" href="Prophet.html">Prophet</a></td></tr>
+            <tr><td><b>Any problem, first</b></td><td><a class="sx-link" href="naive.html">Naive &amp; seasonal naive</a></td><td>Everything else has to beat these</td></tr>
+            <tr><td><b>Short series</b> (a few hundred points) with clear trend or seasonality</td><td><a class="sx-link" href="ETS.html">ETS</a>, <a class="sx-link" href="theta.html">Theta</a>, <a class="sx-link" href="ARIMA.html">ARIMA</a></td><td><a class="sx-link" href="SARIMAX.html">SARIMAX</a>, <a class="sx-link" href="Prophet.html">Prophet</a></td></tr>
+            <tr><td><b>Several seasonal cycles</b> (hourly data with daily + weekly patterns)</td><td><a class="sx-link" href="tbats.html">TBATS</a></td><td><a class="sx-link" href="Prophet.html">Prophet</a>, <a class="sx-link" href="nhits.html">N-HiTS</a></td></tr>
+            <tr><td><b>Mostly zeros</b>: spare parts, slow-moving items</td><td><a class="sx-link" href="croston.html">Croston / SBA</a></td><td><a class="sx-link" href="croston.html">TSB</a> (handles obsolescence)</td></tr>
+            <tr><td><b>Thousands of series</b>, little history each, or cold starts</td><td><a class="sx-link" href="foundation_models.html">Foundation models</a> (zero-shot)</td><td><a class="sx-link" href="catboost.html">CatBoost</a> / <a class="sx-link" href="lightgbm.html">LightGBM</a> as one global model</td></tr>
             <tr><td><b>Business calendar</b>: several seasonalities, holidays, changepoints</td><td><a class="sx-link" href="Prophet.html">Prophet</a></td><td><a class="sx-link" href="neural_prophet.html">NeuralProphet</a>, <a class="sx-link" href="prophet_xgboost.html">Prophet-XGBoost</a></td></tr>
             <tr><td><b>Many external drivers</b> (weather, prices, promotions)</td><td><a class="sx-link" href="SARIMAX.html">SARIMAX</a>, <a class="sx-link" href="lightgbm.html">LightGBM</a> on lag features</td><td><a class="sx-link" href="tft.html">TFT</a></td></tr>
-            <tr><td><b>Several series that influence each other</b></td><td><a class="sx-link" href="var.html">VAR</a></td><td><a class="sx-link" href="LSTM.html">LSTM</a>, <a class="sx-link" href="transformer.html">Transformer</a></td></tr>
-            <tr><td><b>Long history, long horizon</b></td><td><a class="sx-link" href="patchtst.html">PatchTST</a>, <a class="sx-link" href="n_beats.html">N-BEATS</a></td><td><a class="sx-link" href="informer.html">Informer</a>, <a class="sx-link" href="autoformer.html">Autoformer</a>, <a class="sx-link" href="fedformer.html">FEDformer</a></td></tr>
-            <tr><td><b>Need prediction intervals</b></td><td><a class="sx-link" href="ETS.html">ETS</a> / <a class="sx-link" href="ARIMA.html">ARIMA</a> (analytic intervals)</td><td><a class="sx-link" href="deepar.html">DeepAR</a>, <a class="sx-link" href="dssm.html">DSSM</a></td></tr>
-            <tr><td><b>Volatile financial returns</b></td><td><a class="sx-link" href="arima_garch.html">ARIMA-GARCH</a></td><td><a class="sx-link" href="arima_lstm.html">ARIMA-LSTM</a></td></tr>
+            <tr><td><b>Several series that influence each other</b></td><td><a class="sx-link" href="var.html">VAR</a>; <a class="sx-link" href="vecm.html">VECM</a> if they share a long-run trend</td><td><a class="sx-link" href="itransformer.html">iTransformer</a>, <a class="sx-link" href="LSTM.html">LSTM</a></td></tr>
+            <tr><td><b>Long history, long horizon</b></td><td><a class="sx-link" href="dlinear.html">DLinear</a>, <a class="sx-link" href="nhits.html">N-HiTS</a>, <a class="sx-link" href="patchtst.html">PatchTST</a></td><td><a class="sx-link" href="informer.html">Informer</a>, <a class="sx-link" href="autoformer.html">Autoformer</a>, <a class="sx-link" href="fedformer.html">FEDformer</a></td></tr>
+            <tr><td><b>Need prediction intervals</b></td><td><a class="sx-link" href="ETS.html">ETS</a> / <a class="sx-link" href="ARIMA.html">ARIMA</a> (analytic), <a class="sx-link" href="gaussian_process.html">Gaussian process</a></td><td><a class="sx-link" href="conformal.html">Conformal prediction</a> around any model, <a class="sx-link" href="deepar.html">DeepAR</a></td></tr>
+            <tr><td><b>Volatile financial returns</b> (forecasting risk, not direction)</td><td><a class="sx-link" href="garch.html">GARCH</a>, <a class="sx-link" href="arima_garch.html">ARIMA-GARCH</a></td><td><a class="sx-link" href="arima_lstm.html">ARIMA-LSTM</a></td></tr>
             <tr><td><b>Must explain the forecast</b></td><td><a class="sx-link" href="ETS.html">ETS</a>, <a class="sx-link" href="elastic_net.html">Elastic net</a></td><td><a class="sx-link" href="n_beats.html">N-BEATS</a> (interpretable), <a class="sx-link" href="tft.html">TFT</a></td></tr>
             <tr><td><b>Noisy sensor data</b> or a series with missing values</td><td><a class="sx-link" href="kalman_filter.html">Kalman filter</a></td><td><a class="sx-link" href="multi-view.html">Multi-view models</a></td></tr>
           </tbody>
@@ -223,10 +233,10 @@
   <div class="sx-footer__in">
     <div>
       <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
-      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
     </div>
     <div><h4>Learn</h4>
-      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
     </div>
     <div><h4>Tools</h4>
       <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>

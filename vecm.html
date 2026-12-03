@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VECM · TSF Hub</title>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+<!--sx:head-->
+<meta name="description" content="When non-stationary series move together in the long run, such as GDP and consumption or pairs of prices, VECM models both their short-run dynamics and the pull back to equilibrium.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="VECM">
+<meta property="og:description" content="When non-stationary series move together in the long run, such as GDP and consumption or pairs of prices, VECM models both their short-run dynamics and the pull back to equilibrium.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/vecm.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/vecm.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=4d4320d6">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js?v=98553309" defer></script>
+<script src="assets/site.js?v=093b9f64" defer></script>
+<!--/sx:head-->
+</head>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+          <a href="timeline.html">Timeline<span>A century of forecasting models</span></a>
+        </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+<!-- generated by tools/build_site.py from tools/model_pages.py: edit the content there -->
+<main class="sx-wrap mp">
+  <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="models.html">Model library</a><span>/</span><a href="models.html#classical">Classical & statistical</a><span>/</span>VECM</nav>
+  <header class="mp-hero">
+    <div class="sx-chips"><span class="sx-chip">Classical & statistical</span><span class="sx-chip sx-chip--amber">1987</span><span class="sx-chip sx-chip--plain">Multivariate</span><span class="sx-chip sx-chip--plain">Cointegration</span></div>
+    <h1 class="sx-h1">VECM</h1>
+    <p class="mp-full">Vector Error Correction Model</p>
+    <p class="sx-lead">When non-stationary series move together in the long run, such as GDP and consumption or pairs of prices, VECM models both their short-run dynamics and the pull back to equilibrium.</p>
+  </header>
+  <div class="mp-grid">
+    <article class="prose mp-body">
+      <h2 id="overview">Overview</h2>
+      <p>Differencing non-stationary series before a <a href="var.html">VAR</a> throws away information about their long-run relationship. If a combination of the series is stationary, they are <b>cointegrated</b>, and a VECM keeps that relationship: short-run changes depend on recent changes <em>and</em> on how far the system is from equilibrium.</p>
+<p>The cointegration rank (how many independent long-run relations exist) is chosen with Johansen’s trace or maximum-eigenvalue test. Rank 0 means no cointegration (use a VAR in differences); full rank means the series are already stationary (use a VAR in levels).</p>
+      <h2 id="how">How it works</h2>
+      \[\Delta y_t=\alpha\beta^\top y_{t-1}+\sum_{i=1}^{p-1}\Gamma_i\,\Delta y_{t-i}+c+\varepsilon_t\]
+<p>\(\beta^\top y_{t-1}\) are the \(r\) stationary long-run relations (error-correction terms); \(\alpha\) holds the adjustment speeds: how strongly each variable reacts to disequilibrium. \(\Gamma_i\) capture short-run dynamics.</p>
+      <h2 id="when">When to use it</h2>
+      <div class="mp-two">
+        <div class="mp-yes"><h3>Use it for</h3><ul><li>Macroeconomic systems (GDP, consumption, investment, rates)</li><li>Pairs and baskets of related prices</li><li>Energy prices across connected markets</li></ul></div>
+        <div class="mp-no"><h3>Avoid it for</h3><ul><li>Stationary series (use VAR)</li><li>Many variables with short samples: the parameter count grows quickly</li></ul></div>
+      </div>
+      <h2 id="params">Key settings</h2>
+      <div style="overflow-x:auto"><table class="sx-table"><thead><tr><th>Setting</th><th>What it controls</th><th>Typical value</th></tr></thead><tbody><tr><td><code>k_ar_diff</code></td><td>Lags in differences</td><td>AIC/BIC via select_order</td></tr><tr><td><code>coint_rank</code></td><td>Number of long-run relations</td><td>Johansen test</td></tr><tr><td><code>deterministic</code></td><td>Where constants and trends enter</td><td>&#x27;ci&#x27; (constant in the relation)</td></tr></tbody></table></div>
+      <h2 id="code">Python example</h2>
+      <div class="mp-codebar"><span class="sx-chip">✓ Tested: runs end to end</span><a class="sx-link" href="examples/vecm.py" download>Download vecm.py</a></div>
+      <div style="position:relative"><pre class="sx-code" id="code-block"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> statsmodels.datasets <span class="k">import</span> macrodata
+<span class="k">from</span> statsmodels.tsa.vector_ar.vecm <span class="k">import</span> VECM, select_coint_rank, select_order
+
+data = macrodata.load_pandas().data
+data.index = pd.period_range(<span class="s">&quot;1959Q1&quot;</span>, periods=len(data), freq=<span class="s">&quot;Q&quot;</span>)
+y = np.log(data[[<span class="s">&quot;realgdp&quot;</span>, <span class="s">&quot;realcons&quot;</span>, <span class="s">&quot;realinv&quot;</span>]])
+train, test = y[:-<span class="n">8</span>], y[-<span class="n">8</span>:]
+
+lags = select_order(train, maxlags=<span class="n">8</span>, deterministic=<span class="s">&quot;ci&quot;</span>).aic          <span class="c"># lag order in differences</span>
+rank = select_coint_rank(train, det_order=<span class="n">0</span>, k_ar_diff=lags, method=<span class="s">&quot;trace&quot;</span>, signif=<span class="n">0.05</span>)
+print(<span class="s">f&quot;</span><span class="s">lags: </span>{lags}<span class="s">, cointegration rank: </span>{rank.rank}<span class="s">&quot;</span>)
+
+res = VECM(train, k_ar_diff=lags, coint_rank=rank.rank, deterministic=<span class="s">&quot;ci&quot;</span>).fit()
+print(<span class="s">&quot;long-run relation (beta):&quot;</span>, res.beta.ravel().round(<span class="n">3</span>))
+
+forecast = pd.DataFrame(res.predict(steps=<span class="n">8</span>), index=test.index, columns=y.columns)
+mape = ((np.exp(test) - np.exp(forecast)).abs() / np.exp(test)).mean() * <span class="n">100</span>
+print(<span class="s">&quot;MAPE %:&quot;</span>, mape.round(<span class="n">2</span>).to_dict())
+</pre><button class="sx-copy" type="button" data-copy="#code-block">Copy code</button></div>
+      <h2 id="tips">Tips &amp; pitfalls</h2>
+      <ul><li>Work with logs so relations are in elasticities.</li><li>Check the sign and size of α: meaningful adjustment speeds are a good sanity check.</li><li>Cointegration tests have low power in short samples; confirm with economic reasoning.</li></ul>
+      <h2 id="refs">References</h2>
+      <ol class="mp-refs"><li>Engle, R. F., &amp; Granger, C. W. J. (1987). Co-integration and error correction: representation, estimation, and testing. <i>Econometrica, 55</i>(2), 251–276.</li><li>Johansen, S. (1991). Estimation and hypothesis testing of cointegration vectors in Gaussian vector autoregressive models. <i>Econometrica, 59</i>(6), 1551–1580.</li></ol>
+    </article>
+    <aside class="mp-side">
+      <div class="sx-card mp-glance">
+        <h3 class="sx-h3">At a glance</h3>
+        <dl>
+          <dt>Best for</dt><dd>Several non-stationary series tied by a long-run equilibrium</dd>
+          <dt>Introduced</dt><dd>1987 · Engle &amp; Granger (1987)</dd>
+          <dt>Data needed</dt><dd>Medium (thousands)</dd>
+          <dt>Multivariate</dt><dd><span class="cap cap--yes">✓ Yes</span></dd>
+          <dt>External inputs</dt><dd><span class="cap cap--part">◐ Partly</span></dd>
+          <dt>Prediction intervals</dt><dd><span class="cap cap--yes">✓ Yes</span></dd>
+          <dt>Interpretable</dt><dd><span class="cap cap--yes">✓ Yes</span></dd>
+          <dt>Libraries</dt><dd>statsmodels (VECM, select_coint_rank, select_order)</dd>
+        </dl>
+      </div>
+      <nav class="sx-card mp-toc" aria-label="On this page"><h3 class="sx-h3">On this page</h3><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#when">When to use it</a><a href="#params">Key settings</a><a href="#code">Python example</a><a href="#tips">Tips &amp; pitfalls</a><a href="#refs">References</a></nav>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=vecm.html" style="width:100%;justify-content:center">Compare with other models</a>
+    </aside>
+  </div>
+</main>
+<!--sx:related-->
+<section class="sx-related" aria-label="Related models">
+  <div class="sx-wrap">
+    <div class="sx-related__head"><div><span class="sx-eyebrow">Classical & statistical</span><h2 class="sx-h2" style="font-size:26px">Related models</h2></div>
+      <a class="sx-btn sx-btn--ghost" href="models.html?compare=vecm.html">Compare side by side →</a></div>
+    <div class="sx-grid sx-grid--4"><a class="sx-card sx-related__card" href="AR.html"><b>AR</b><span>Autoregressive Model</span></a><a class="sx-card sx-related__card" href="var.html"><b>VAR</b><span>Forecasting Interdependent Time Series</span></a><a class="sx-card sx-related__card" href="ARIMA.html"><b>ARIMA</b><span>AutoRegressive Integrated Moving Average</span></a><a class="sx-card sx-related__card" href="theta.html"><b>Theta</b><span>A deceptively simple method that won the M3 forecasting competition: split the series into a…</span></a></div>
+    <div class="sx-related__nav"><a class="sx-related__pn" href="var.html"><small>← Previous</small>VAR</a><span></span></div>
+  </div>
+</section>
+<!--/sx:related-->
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 55 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a><a href="timeline.html">Timeline</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>
