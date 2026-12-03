@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning path · TSF Hub</title>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+<style>
+  .metric { display: flex; flex-direction: column; gap: 10px; }
+  .metric .f { overflow-x: auto; padding: 8px 0; color: var(--text); }
+  .metric .tag { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .rules li { margin: 0 0 12px; color: var(--text-2); line-height: 1.6; }
+  .rules li b { color: var(--text); }
+  .res a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); font-weight: 500; }
+  .res a span { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .res a:hover { color: var(--accent); }
+</style>
+<!--sx:head-->
+<meta name="description" content="A suggested route through the hub. Each step builds on the one before, and every step ends with a model you can run on real data.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Learning path">
+<meta property="og:description" content="A suggested route through the hub. Each step builds on the one before, and every step ends with a model you can run on real data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/learn.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/learn.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<!--/sx:head-->
+</head>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+        </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+
+<main>
+  <section class="sx-hero" style="padding-bottom:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Learning path</span>
+      <h1 class="sx-h1" style="font-size:clamp(36px,5vw,56px)">From your first plot <span class="sx-grad">to Transformers</span></h1>
+      <p class="sx-lead">A suggested route through the hub. Each step builds on the one before, and every step ends with a model you can run on real data.</p>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:36px">
+    <div class="sx-wrap sx-path">
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Understand the series before modelling it</h3>
+        <p>Plot it. Look for trend, seasonality, outliers and gaps; check stationarity and read the ACF/PACF. Most forecasting mistakes come from skipping this.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="Concepts.html">Concepts</a><a class="sx-chip" href="time-series-plots.html">Plots &amp; graphs</a><a class="sx-chip sx-chip--plain" href="https://github.com/subh700/Time-Series-Data-Preparation-Foundations-and-Modern-Practice">Data preparation guide ↗</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Build classical baselines</h3>
+        <p>Fit smoothing and ARIMA-family models first. They’re fast, interpretable and often hard to beat on short or strongly seasonal series. Every fancier model should be compared against them.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="AR.html">AR</a><a class="sx-chip" href="MA.html">MA</a><a class="sx-chip" href="ARIMA.html">ARIMA</a><a class="sx-chip" href="SARIMAX.html">SARIMAX</a><a class="sx-chip" href="ETS.html">ETS</a><a class="sx-chip" href="holt_winters.html">Holt-Winters</a><a class="sx-chip" href="Prophet.html">Prophet</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Reframe forecasting as supervised learning</h3>
+        <p>Turn the series into a table of lags, rolling statistics and calendar features, then use tree ensembles or regularised regression. Great when you have many external drivers.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="random_forest.html">Random forest</a><a class="sx-chip" href="xgboost.html">XGBoost</a><a class="sx-chip" href="lightgbm.html">LightGBM</a><a class="sx-chip" href="svr.html">SVR</a><a class="sx-chip" href="elastic_net.html">Elastic net</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Learn sequence models</h3>
+        <p>Recurrent and convolutional networks learn their own features from raw windows. Use them when you have enough history, or many related series to train on together.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="LSTM.html">LSTM</a><a class="sx-chip" href="gru.html">GRU</a><a class="sx-chip" href="biLSTM.html">BiLSTM</a><a class="sx-chip" href="tcn.html">TCN</a><a class="sx-chip" href="n_beats.html">N-BEATS</a><a class="sx-chip" href="deepar.html">DeepAR</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Go long-horizon with Transformers</h3>
+        <p>Attention-based models shine on long histories and long forecast horizons. Watch the compute cost, and always benchmark against a simple baseline.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="transformer.html">Transformer</a><a class="sx-chip sx-chip--violet" href="informer.html">Informer</a><a class="sx-chip sx-chip--violet" href="autoformer.html">Autoformer</a><a class="sx-chip sx-chip--violet" href="fedformer.html">FEDformer</a><a class="sx-chip sx-chip--violet" href="patchtst.html">PatchTST</a><a class="sx-chip sx-chip--violet" href="tft.html">TFT</a></div>
+      </div></div>
+      <div class="sx-step" data-reveal><span class="sx-step__n"></span><div class="sx-card">
+        <h3 class="sx-h3">Combine models</h3>
+        <p>Let a linear model capture the structure and a learner model the residuals, stack several forecasters, or fuse multiple views of the same series.</p>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip sx-chip--violet" href="arima_lstm.html">ARIMA-LSTM</a><a class="sx-chip sx-chip--violet" href="prophet_xgboost.html">Prophet-XGBoost</a><a class="sx-chip sx-chip--violet" href="stacking_ensemble.html">Stacking</a><a class="sx-chip sx-chip--amber" href="multi-view.html">Multi-view learning</a></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sx-section" id="choose" style="padding-top:20px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Model chooser</span>
+      <h2 class="sx-h2">Which model should I try first?</h2>
+      <p class="sx-lead">Rules of thumb, not laws. Start simple, validate honestly, and only add complexity when it beats the baseline.</p>
+      <div style="overflow-x:auto;margin-top:24px">
+        <table class="sx-table">
+          <thead><tr><th>Your situation</th><th>Start with</th><th>Then try</th></tr></thead>
+          <tbody>
+            <tr><td><b>Short series</b> (a few hundred points) with clear trend or seasonality</td><td><a class="sx-link" href="ETS.html">ETS</a>, <a class="sx-link" href="holt_winters.html">Holt-Winters</a>, <a class="sx-link" href="ARIMA.html">ARIMA</a></td><td><a class="sx-link" href="SARIMAX.html">SARIMAX</a>, <a class="sx-link" href="Prophet.html">Prophet</a></td></tr>
+            <tr><td><b>Business calendar</b>: several seasonalities, holidays, changepoints</td><td><a class="sx-link" href="Prophet.html">Prophet</a></td><td><a class="sx-link" href="neural_prophet.html">NeuralProphet</a>, <a class="sx-link" href="prophet_xgboost.html">Prophet-XGBoost</a></td></tr>
+            <tr><td><b>Many external drivers</b> (weather, prices, promotions)</td><td><a class="sx-link" href="SARIMAX.html">SARIMAX</a>, <a class="sx-link" href="lightgbm.html">LightGBM</a> on lag features</td><td><a class="sx-link" href="tft.html">TFT</a></td></tr>
+            <tr><td><b>Several series that influence each other</b></td><td><a class="sx-link" href="var.html">VAR</a></td><td><a class="sx-link" href="LSTM.html">LSTM</a>, <a class="sx-link" href="transformer.html">Transformer</a></td></tr>
+            <tr><td><b>Long history, long horizon</b></td><td><a class="sx-link" href="patchtst.html">PatchTST</a>, <a class="sx-link" href="n_beats.html">N-BEATS</a></td><td><a class="sx-link" href="informer.html">Informer</a>, <a class="sx-link" href="autoformer.html">Autoformer</a>, <a class="sx-link" href="fedformer.html">FEDformer</a></td></tr>
+            <tr><td><b>Need prediction intervals</b></td><td><a class="sx-link" href="ETS.html">ETS</a> / <a class="sx-link" href="ARIMA.html">ARIMA</a> (analytic intervals)</td><td><a class="sx-link" href="deepar.html">DeepAR</a>, <a class="sx-link" href="dssm.html">DSSM</a></td></tr>
+            <tr><td><b>Volatile financial returns</b></td><td><a class="sx-link" href="arima_garch.html">ARIMA-GARCH</a></td><td><a class="sx-link" href="arima_lstm.html">ARIMA-LSTM</a></td></tr>
+            <tr><td><b>Must explain the forecast</b></td><td><a class="sx-link" href="ETS.html">ETS</a>, <a class="sx-link" href="elastic_net.html">Elastic net</a></td><td><a class="sx-link" href="n_beats.html">N-BEATS</a> (interpretable), <a class="sx-link" href="tft.html">TFT</a></td></tr>
+            <tr><td><b>Noisy sensor data</b> or a series with missing values</td><td><a class="sx-link" href="kalman_filter.html">Kalman filter</a></td><td><a class="sx-link" href="multi-view.html">Multi-view models</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sx-muted" style="margin-top:12px;font-size:14px">Prefer a guided answer? The <a class="sx-link" href="ai-recommender-assistant.html">AI recommender</a> asks a few questions, and the <a class="sx-link" href="comparison.html">comparison table</a> lists the trade-offs.</p>
+    </div>
+  </section>
+
+  <section class="sx-section" id="metrics" style="padding-top:20px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Evaluation</span>
+      <h2 class="sx-h2">Forecast accuracy metrics, at a glance</h2>
+      <p class="sx-lead">\(y_t\) is the actual value, \(\hat{y}_t\) the forecast, \(n\) the number of forecast points.</p>
+      <div class="sx-grid sx-grid--3" style="margin-top:24px">
+        <div class="sx-card metric"><span class="tag">Scale-dependent</span><h3 class="sx-h3">MAE</h3><div class="f">\[\mathrm{MAE}=\frac{1}{n}\sum_{t=1}^{n}\lvert y_t-\hat{y}_t\rvert\]</div><p>Average absolute error in the data’s own units. Robust and easy to explain.</p></div>
+        <div class="sx-card metric"><span class="tag">Scale-dependent</span><h3 class="sx-h3">RMSE</h3><div class="f">\[\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{t=1}^{n}(y_t-\hat{y}_t)^2}\]</div><p>Penalises large misses more heavily. Use it when big errors are costly.</p></div>
+        <div class="sx-card metric"><span class="tag">Percentage</span><h3 class="sx-h3">MAPE</h3><div class="f">\[\mathrm{MAPE}=\frac{100}{n}\sum_{t=1}^{n}\left\lvert\frac{y_t-\hat{y}_t}{y_t}\right\rvert\]</div><p>Unit-free, so you can compare across series, but it breaks down when actuals are near zero.</p></div>
+        <div class="sx-card metric"><span class="tag">Percentage</span><h3 class="sx-h3">sMAPE</h3><div class="f">\[\mathrm{sMAPE}=\frac{100}{n}\sum_{t=1}^{n}\frac{2\lvert y_t-\hat{y}_t\rvert}{\lvert y_t\rvert+\lvert\hat{y}_t\rvert}\]</div><p>A symmetric variant that is bounded and less explosive near zero.</p></div>
+        <div class="sx-card metric"><span class="tag">Scaled</span><h3 class="sx-h3">MASE</h3><div class="f">\[\mathrm{MASE}=\frac{\mathrm{MAE}}{\frac{1}{T-m}\sum_{t=m+1}^{T}\lvert y_t-y_{t-m}\rvert}\]</div><p>Error relative to a seasonal-naïve forecast on the training data (season length \(m\)). Below 1 means you beat the naïve forecast.</p></div>
+        <div class="sx-card metric"><span class="tag">Fit</span><h3 class="sx-h3">R²</h3><div class="f">\[R^2=1-\frac{\sum_t (y_t-\hat{y}_t)^2}{\sum_t (y_t-\bar{y})^2}\]</div><p>Share of variance explained. Useful, but a high R² on trending data can hide a poor forecaster.</p></div>
+      </div>
+
+      <div class="sx-grid sx-grid--2" style="margin-top:26px">
+        <div class="sx-card" data-reveal>
+          <h3 class="sx-h3">Validate like it’s the future</h3>
+          <ul class="rules" style="padding-left:18px;margin:12px 0 0">
+            <li><b>Split by time, never at random.</b> Train on the past, test on what comes after.</li>
+            <li><b>Backtest with a rolling origin.</b> Re-fit and forecast from several cut-off dates, then average the errors.</li>
+            <li><b>Fit scalers and imputers on training data only</b>, otherwise the test set leaks into training.</li>
+            <li><b>Always report a naïve and a seasonal-naïve baseline</b> next to your model.</li>
+          </ul>
+        </div>
+        <div class="sx-card" data-reveal>
+          <h3 class="sx-h3">Common traps</h3>
+          <ul class="rules" style="padding-left:18px;margin:12px 0 0">
+            <li><b>Look-ahead features</b>, such as rolling means that include the current target value.</li>
+            <li><b>Tuning on the test set.</b> Keep a final hold-out you look at only once.</li>
+            <li><b>One lucky split.</b> A single train/test split can flatter any model.</li>
+            <li><b>Ignoring the horizon.</b> Accuracy one step ahead says little about accuracy 30 steps ahead.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:20px">
+    <div class="sx-wrap sx-grid sx-grid--2" style="align-items:start">
+      <div>
+        <span class="sx-eyebrow">Resources</span>
+        <h2 class="sx-h2">Read, practise, build</h2>
+        <div class="res" style="margin-top:16px">
+          <a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice<span>free book ↗</span></a>
+          <a href="https://www.statsmodels.org/">statsmodels<span>classical models in Python ↗</span></a>
+          <a href="https://facebook.github.io/prophet/">Prophet<span>forecasting at scale ↗</span></a>
+          <a href="https://scikit-learn.org/">scikit-learn<span>machine learning ↗</span></a>
+          <a href="https://keras.io/">Keras<span>deep learning ↗</span></a>
+          <a href="https://github.com/subh700/Pollution-Data-17-indian-cites">PM2.5 · 17 Indian cities<span>dataset ↗</span></a>
+          <a href="https://github.com/awesomedata/awesome-public-datasets#time-series-data">Awesome public datasets<span>time series ↗</span></a>
+          <a href="https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv">Air Passengers<span>classic CSV ↗</span></a>
+        </div>
+      </div>
+      <div>
+        <span class="sx-eyebrow">FAQ</span>
+        <h2 class="sx-h2">Common questions</h2>
+        <div style="margin-top:16px">
+          <details class="sx-faq"><summary>What is time series forecasting?</summary><p>Using historical, time-ordered data to predict future values. It’s used in finance, weather, energy, retail, air quality and many other fields.</p></details>
+          <details class="sx-faq"><summary>Do I need to code to use the hub?</summary><p>No. The simulator and model pages work without writing code. Every model page also includes Python examples when you’re ready.</p></details>
+          <details class="sx-faq"><summary>Can I use my own data?</summary><p>Yes. The forecast simulator accepts CSV uploads or data typed in by hand.</p></details>
+          <details class="sx-faq"><summary>How do I choose the right model?</summary><p>Start with the model chooser above, then use the AI recommender or the comparison table. Always compare against a simple baseline.</p></details>
+          <details class="sx-faq"><summary>How should I read MAE, RMSE, MAPE and R²?</summary><p>Lower MAE, RMSE and MAPE mean smaller errors; R² closer to 1 means more variance explained. See the metrics section above for when each one misleads.</p></details>
+          <details class="sx-faq"><summary>Which models handle multivariate series?</summary><p>VAR, SARIMAX (via exogenous inputs), LSTM, TFT and the Transformer family all support multiple inputs. Each model page has details.</p></details>
+          <details class="sx-faq"><summary>What are the limits of AI/ML forecasters?</summary><p>They often need more data, careful tuning and honest validation, and they can be harder to interpret. Simple models win more often than you might expect.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>

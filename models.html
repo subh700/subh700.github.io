@@ -1,37 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Model Library</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model library · TSF Hub</title>
+<style>
+  .lib-bar { position: sticky; top: var(--header-h); z-index: 20; padding: 14px 0; margin-top: 26px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .lib-bar .sx-wrap { display: flex; gap: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .lib-empty { display: none; text-align: center; padding: 48px 0; color: var(--muted); }
+  .lib-count { font: 500 13px var(--font-mono); color: var(--muted); }
+</style>
+<!--sx:head-->
+<meta name="description" content="From ARIMA to PatchTST: each guide covers the intuition, the maths, when to use it, and working Python code.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Model library">
+<meta property="og:description" content="From ARIMA to PatchTST: each guide covers the intuition, the maths, when to use it, and working Python code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/models.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/models.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<!--/sx:head-->
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
-  <!-- Navigation -->
-  <nav class="bg-white shadow-lg sticky top-0 z-50">
-    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="text-2xl font-bold text-blue-600">🏠 TSF Hub</div>
-      <div class="hidden md:flex space-x-6">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="models.html" class="nav-link active">Model Library</a>
-        <!-- <a href="model-selector.html" class="nav-link">AI Recommender</a>
-        <a href="chat.html" class="nav-link">AI Assistant</a> -->
-        <a href="forecast-simulator.html" class="nav-link">Simulator</a>
-        <a href="comparison.html" class="nav-link">Compare</a>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+        </div>
       </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-  </nav>
-  <main class="container mx-auto px-6 py-12">
-    <h1 class="text-4xl font-bold text-center mb-10">Model Library</h1>
-    <div id="model-list" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
-  </main>
-  <footer class="bg-gray-800 text-white py-8">
-    <div class="container mx-auto px-6 text-center">
-      <p>&copy; 2025 AI-Powered Time Series Forecasting Hub. Enhanced with artificial intelligence for better learning experiences.</p>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+
+<main>
+  <section class="sx-hero" style="padding-bottom:0">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Model library</span>
+      <h1 class="sx-h1" style="font-size:clamp(36px,5vw,56px)">Every model, <span class="sx-grad">explained</span></h1>
+      <p class="sx-lead">From ARIMA to PatchTST: each guide covers the intuition, the maths, when to use it, and working Python code. Not sure where to begin? Try the <a class="sx-link" href="learn.html#choose">model chooser</a>.</p>
     </div>
-  </footer>
-  <script src="models-data.js"></script>
-  <script src="models.js"></script>
+  </section>
+
+  <div class="lib-bar">
+    <div class="sx-wrap">
+      <div class="sx-filters" role="group" aria-label="Filter by family"><!--sx:filters--><button class="sx-filter" type="button" data-filter="all" aria-pressed="true">All <b>38</b></button><button class="sx-filter" type="button" data-filter="classical" aria-pressed="false">Classical & statistical <b>10</b></button><button class="sx-filter" type="button" data-filter="ml" aria-pressed="false">Machine learning <b>7</b></button><button class="sx-filter" type="button" data-filter="deep" aria-pressed="false">Deep learning <b>9</b></button><button class="sx-filter" type="button" data-filter="transformer" aria-pressed="false">Transformers <b>6</b></button><button class="sx-filter" type="button" data-filter="hybrid" aria-pressed="false">Hybrids & ensembles <b>6</b></button><!--/sx:filters--></div>
+      <input class="sx-input" id="lib-q" type="search" placeholder="Filter: e.g. seasonal, boosting, attention" aria-label="Filter models">
+    </div>
+  </div>
+
+  <section class="sx-section" style="padding-top:28px">
+    <div class="sx-wrap">
+      <p class="lib-count" id="lib-count" aria-live="polite"></p>
+      <div class="sx-grid sx-grid--3" id="lib-grid">
+<!--sx:models-->
+<a class="sx-card sx-model" href="AR.html" data-family="classical" data-text="ar autoregressive model linear univariate"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>AR</h3><p>Autoregressive Model</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Linear</span><span class="sx-chip sx-chip--plain">Univariate</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="ARIMA.html" data-family="classical" data-text="arima autoregressive integrated moving average linear differencing"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>ARIMA</h3><p>AutoRegressive Integrated Moving Average</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Linear</span><span class="sx-chip sx-chip--plain">Differencing</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="arima_garch.html" data-family="classical" data-text="arima-garch arima-garch is a hybrid model that combines arima (autoregressive integrated moving average) for modeling the mean of a time series and garch (general. volatility finance"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>ARIMA-GARCH</h3><p>ARIMA-GARCH is a hybrid model that combines ARIMA (AutoRegressive Integrated Moving Average) for modeling the mean of a time series and GARCH (General.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Volatility</span><span class="sx-chip sx-chip--plain">Finance</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="ETS.html" data-family="classical" data-text="ets exponential smoothing smoothing seasonal"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>ETS</h3><p>Exponential Smoothing</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Smoothing</span><span class="sx-chip sx-chip--plain">Seasonal</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="holt_winters.html" data-family="classical" data-text="holt-winters triple exponential smoothing smoothing seasonal"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>Holt-Winters</h3><p>Triple Exponential Smoothing</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Smoothing</span><span class="sx-chip sx-chip--plain">Seasonal</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="kalman_filter.html" data-family="classical" data-text="kalman filter optimal estimation for dynamic systems state space online"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>Kalman Filter</h3><p>Optimal Estimation for Dynamic Systems</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">State space</span><span class="sx-chip sx-chip--plain">Online</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="MA.html" data-family="classical" data-text="ma moving average model linear univariate"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>MA</h3><p>Moving Average Model</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Linear</span><span class="sx-chip sx-chip--plain">Univariate</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="Prophet.html" data-family="classical" data-text="prophet a forecasting procedure by facebook seasonal holidays"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>Prophet</h3><p>A Forecasting Procedure by Facebook</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Seasonal</span><span class="sx-chip sx-chip--plain">Holidays</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="SARIMAX.html" data-family="classical" data-text="sarimax seasonal autoregressive integrated moving average with exogenous regressors seasonal exogenous"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>SARIMAX</h3><p>Seasonal AutoRegressive Integrated Moving Average with eXogenous Regressors</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Seasonal</span><span class="sx-chip sx-chip--plain">Exogenous</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="var.html" data-family="classical" data-text="var forecasting interdependent time series multivariate linear"><div class="sx-model__top"><span class="sx-chip">Classical & statistical</span></div><h3>VAR</h3><p>Forecasting Interdependent Time Series</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Multivariate</span><span class="sx-chip sx-chip--plain">Linear</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="elastic_net.html" data-family="ml" data-text="elastic net regularized linear regression linear regularised"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>Elastic Net</h3><p>Regularized Linear Regression</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Linear</span><span class="sx-chip sx-chip--plain">Regularised</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="gradient_boosting_regressor.html" data-family="ml" data-text="gradient boosting powerful ensemble for regression trees boosting"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>Gradient Boosting</h3><p>Powerful Ensemble for Regression</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Trees</span><span class="sx-chip sx-chip--plain">Boosting</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="lightgbm.html" data-family="ml" data-text="lightgbm light gradient boosting machine trees boosting"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>LightGBM</h3><p>Light Gradient Boosting Machine</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Trees</span><span class="sx-chip sx-chip--plain">Boosting</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="random_forest.html" data-family="ml" data-text="random forest ensemble learning for regression trees bagging"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>Random Forest</h3><p>Ensemble Learning for Regression</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Trees</span><span class="sx-chip sx-chip--plain">Bagging</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="stacking_ensemble.html" data-family="ml" data-text="stacking ensemble stacking ensemble is a machine learning technique that combines multiple models (base learners) to improve predictive performance. ensemble"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>Stacking Ensemble</h3><p>Stacking Ensemble is a machine learning technique that combines multiple models (base learners) to improve predictive performance.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Ensemble</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="svr.html" data-family="ml" data-text="svr support vector regression kernel"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>SVR</h3><p>Support Vector Regression</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Kernel</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="xgboost.html" data-family="ml" data-text="xgboost extreme gradient boosting trees boosting"><div class="sx-model__top"><span class="sx-chip">Machine learning</span></div><h3>XGBoost</h3><p>eXtreme Gradient Boosting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Trees</span><span class="sx-chip sx-chip--plain">Boosting</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="biGRU.html" data-family="deep" data-text="bigru bidirectional gru (bigru) is a type of recurrent neural network that processes data in both forward and backward directions, capturing context from bo. recurrent bidirectional"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>BiGRU</h3><p>Bidirectional GRU (biGRU) is a type of recurrent neural network that processes data in both forward and backward directions, capturing context from bo.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Recurrent</span><span class="sx-chip sx-chip--plain">Bidirectional</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="biLSTM.html" data-family="deep" data-text="bilstm bidirectional lstm (bilstm) is a type of recurrent neural network that uses two lstm layers: one processes the sequence forward, the other backward. recurrent bidirectional"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>BiLSTM</h3><p>Bidirectional LSTM (biLSTM) is a type of recurrent neural network that uses two LSTM layers: one processes the sequence forward, the other backward.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Recurrent</span><span class="sx-chip sx-chip--plain">Bidirectional</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="dssm.html" data-family="deep" data-text="deep state space (dssm) combining state-space models with deep learning state space probabilistic"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>Deep State Space (DSSM)</h3><p>Combining State-Space Models with Deep Learning</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">State space</span><span class="sx-chip sx-chip--plain">Probabilistic</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="deepar.html" data-family="deep" data-text="deepar deepar is a probabilistic forecasting model based on autoregressive recurrent networks. probabilistic recurrent"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>DeepAR</h3><p>DeepAR is a probabilistic forecasting model based on autoregressive recurrent networks.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Probabilistic</span><span class="sx-chip sx-chip--plain">Recurrent</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="gru.html" data-family="deep" data-text="gru gated recurrent unit recurrent"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>GRU</h3><p>Gated Recurrent Unit</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Recurrent</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="LSTM.html" data-family="deep" data-text="lstm long short-term memory network recurrent"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>LSTM</h3><p>Long Short-Term Memory Network</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Recurrent</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="n_beats.html" data-family="deep" data-text="n-beats neural basis expansion analysis for interpretable time series forecasting interpretable mlp"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>N-BEATS</h3><p>Neural Basis Expansion Analysis for Interpretable Time Series Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Interpretable</span><span class="sx-chip sx-chip--plain">MLP</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="tcn.html" data-family="deep" data-text="tcn temporal convolutional network convolutional"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>TCN</h3><p>Temporal Convolutional Network</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Convolutional</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="wavenet.html" data-family="deep" data-text="wavenet generative model with dilated causal convolutions convolutional dilated"><div class="sx-model__top"><span class="sx-chip">Deep learning</span></div><h3>WaveNet</h3><p>Generative Model with Dilated Causal Convolutions</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Convolutional</span><span class="sx-chip sx-chip--plain">Dilated</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="autoformer.html" data-family="transformer" data-text="autoformer decomposition transformers with auto-correlation for long-term series forecasting long horizon decomposition"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>Autoformer</h3><p>Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Long horizon</span><span class="sx-chip sx-chip--plain">Decomposition</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="fedformer.html" data-family="transformer" data-text="fedformer frequency enhanced decomposed transformer for long-term series forecasting long horizon frequency"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>FEDformer</h3><p>Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Long horizon</span><span class="sx-chip sx-chip--plain">Frequency</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="informer.html" data-family="transformer" data-text="informer beyond efficient transformer for long sequence time-series forecasting long horizon sparse attention"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>Informer</h3><p>Beyond Efficient Transformer for Long Sequence Time-Series Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Long horizon</span><span class="sx-chip sx-chip--plain">Sparse attention</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="patchtst.html" data-family="transformer" data-text="patchtst a time series is worth 64 words: long-term forecasting with transformers long horizon patching"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>PatchTST</h3><p>A Time Series is Worth 64 Words: Long-term Forecasting with Transformers</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Long horizon</span><span class="sx-chip sx-chip--plain">Patching</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="tft.html" data-family="transformer" data-text="temporal fusion transformer interpretable multi-horizon time series forecasting interpretable multi-horizon"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>Temporal Fusion Transformer</h3><p>Interpretable Multi-Horizon Time Series Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Interpretable</span><span class="sx-chip sx-chip--plain">Multi-horizon</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="transformer.html" data-family="transformer" data-text="transformer attention is all you need attention"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Transformers</span></div><h3>Transformer</h3><p>Attention Is All You Need</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Attention</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="arima_lstm.html" data-family="hybrid" data-text="arima-lstm combining linear and non-linear forecasting residual modelling"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>ARIMA-LSTM</h3><p>Combining Linear and Non-linear Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Residual modelling</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="arima_transformer.html" data-family="hybrid" data-text="arima-transformer combining linear and transformer-based forecasting residual modelling"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>ARIMA-Transformer</h3><p>Combining Linear and Transformer-based Forecasting</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Residual modelling</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="neural_prophet.html" data-family="hybrid" data-text="neuralprophet a neural network-based forecasting model inspired by facebook prophet seasonal neural"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>NeuralProphet</h3><p>A Neural Network-based Forecasting Model Inspired by Facebook Prophet</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Seasonal</span><span class="sx-chip sx-chip--plain">Neural</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="prophet_lstm.html" data-family="hybrid" data-text="prophet-lstm combining decomposition with deep learning for residuals decomposition residual modelling"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>Prophet-LSTM</h3><p>Combining Decomposition with Deep Learning for Residuals</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Decomposition</span><span class="sx-chip sx-chip--plain">Residual modelling</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="prophet_xgboost.html" data-family="hybrid" data-text="prophet-xgboost combining decomposition with gradient boosting for residuals decomposition residual modelling"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>Prophet-XGBoost</h3><p>Combining Decomposition with Gradient Boosting for Residuals</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Decomposition</span><span class="sx-chip sx-chip--plain">Residual modelling</span></div><span class="sx-model__go">Read the guide →</span></a>
+<a class="sx-card sx-model" href="wavenet_rnn_hybrid.html" data-family="hybrid" data-text="wavenet-rnn wavenet-rnn hybrid combines the strengths of wavenet (dilated causal convolutions) and rnns (sequential modeling) for advanced time series forecasting. convolutional recurrent"><div class="sx-model__top"><span class="sx-chip sx-chip--violet">Hybrids & ensembles</span></div><h3>WaveNet-RNN</h3><p>Wavenet-RNN Hybrid combines the strengths of Wavenet (dilated causal convolutions) and RNNs (sequential modeling) for advanced time series forecasting.</p><div class="sx-chips"><span class="sx-chip sx-chip--plain">Convolutional</span><span class="sx-chip sx-chip--plain">Recurrent</span></div><span class="sx-model__go">Read the guide →</span></a>
+<!--/sx:models-->
+      </div>
+      <p class="lib-empty" id="lib-empty">No model matches that filter.</p>
+    </div>
+  </section>
+</main>
+
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+
+<script>
+(function () {
+  var grid = document.getElementById("lib-grid"), q = document.getElementById("lib-q");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-family]"));
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var fam = (location.hash || "").replace("#", "") || "all";
+  function apply() {
+    var text = q.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (fam === "all" || c.getAttribute("data-family") === fam) && (!text || c.getAttribute("data-text").indexOf(text) >= 0);
+      c.style.display = ok ? "" : "none"; if (ok) shown++;
+    });
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === fam ? "true" : "false"); });
+    document.getElementById("lib-count").textContent = shown + " of " + cards.length + " models";
+    document.getElementById("lib-empty").style.display = shown ? "none" : "block";
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      fam = b.getAttribute("data-filter");
+      history.replaceState(null, "", fam === "all" ? location.pathname : "#" + fam);
+      apply();
+    });
+  });
+  if (!btns.some(function (b) { return b.getAttribute("data-filter") === fam; })) fam = "all";
+  q.addEventListener("input", apply);
+  apply();
+})();
+</script>
 </body>
 </html>

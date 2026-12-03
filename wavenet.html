@@ -3,81 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WaveNet Model - TSM Hub</title>
+    <title>WaveNet Model · TSF Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--sx:head-->
+<meta name="description" content="Generative Model with Dilated Causal Convolutions">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="WaveNet Model · TSF Hub">
+<meta property="og:description" content="Generative Model with Dilated Causal Convolutions">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/wavenet.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/wavenet.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<!--/sx:head-->
 </head>
-<body class="bg-slate-100 text-slate-800">
+<body class="bg-slate-100 text-slate-800 sx-legacy">
 <!-- Enhanced Navigation for Model Pages -->
-<nav class="bg-white shadow-lg sticky top-0 z-50 mb-8">
-    <div class="container mx-auto px-6 py-4">
-        <div class="flex justify-between items-center">
-            <div class="flex items-center space-x-4">
-                <a href="index.html" class="text-2xl font-bold text-blue-600">🏠 TSF Hub</a>
-                <div class="hidden md:flex items-center space-x-1 bg-gray-100 rounded-lg p-1">
-                    <a href="models.html" class="nav-link px-3 py-2 rounded">📚 All Models</a>
-                    <a href="comparison.html" class="nav-link px-3 py-2 rounded">📊 Compare</a>
-                </div>
-            </div>
-            
-            <div class="flex items-center space-x-3">
-                <!-- AI Features Quick Access -->
-                <div class="hidden md:flex items-center space-x-2">
-                    <a href="model-selector.html" class="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 text-sm flex items-center">
-                        🤖 AI Recommender
-                    </a>
-                    <a href="chat.html" class="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 text-sm flex items-center">
-                        💬 AI Assistant
-                    </a>
-                    <a href="forecast-simulator.html?model={{MODEL_NAME}}" class="bg-purple-500 text-white px-3 py-2 rounded-lg hover:bg-purple-600 text-sm flex items-center">
-                        🚀 Try in Simulator
-                    </a>
-                </div>
-                
-                <!-- Mobile menu button -->
-                <button class="md:hidden p-2" onclick="toggleMobileMenu()">☰</button>
-            </div>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
         </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t">
-            <div class="flex flex-col space-y-2">
-                <a href="models.html" class="text-gray-600 hover:text-blue-600 py-2">📚 All Models</a>
-                <a href="comparison.html" class="text-gray-600 hover:text-blue-600 py-2">📊 Compare Models</a>
-                <a href="model-selector.html" class="text-gray-600 hover:text-blue-600 py-2">🤖 AI Recommender</a>
-                <a href="chat.html" class="text-gray-600 hover:text-blue-600 py-2">💬 AI Assistant</a>
-                <a href="forecast-simulator.html" class="text-gray-600 hover:text-blue-600 py-2">🚀 Simulator</a>
-            </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
         </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-</nav>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
 
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-slate-900">TSM Hub</a>
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="concepts.html" class="nav-link">Concepts</a>
-                <a href="models.html" class="nav-link active">Models</a>
-                <a href="comparison.html" class="nav-link">Comparison</a>
-            </div>
-            <button id="mobile-menu-button" class="md:hidden p-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-            </button>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-slate-200">Home</a>
-            <a href="concepts.html" class="block py-2 px-4 text-sm hover:bg-slate-200">Concepts</a>
-            <a href="models.html" class="block py-2 px-4 text-sm hover:bg-slate-200">Models</a>
-            <a href="comparison.html" class="block py-2 px-4 text-sm hover:bg-slate-200">Comparison</a>
-        </div>
-    </header>
+    
 
     <main class="container mx-auto p-4 md:p-8">
         <div class="bg-white p-8 rounded-lg shadow-md">
@@ -440,9 +437,34 @@ print(f"First 5 predicted values: {train_predict[:5].flatten()}")
         </div>
     </main>
 
-    <footer class="text-center p-6 bg-slate-200 mt-12">
-        <p class="text-slate-600 text-sm">TSM Hub: An Interactive Resource for Time Series Analysis</p>
-    </footer>
+    <!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
 
     <script src="main.js"></script>
     <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>

@@ -1,487 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>time-series-forecasting Hub</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subham Kumar · Time-series research &amp; the TSF Hub</title>
+<style>
+  .hero-chart .grid line { stroke: var(--border); stroke-width: 1; }
+  .hero-chart .obs { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; opacity: .85; }
+  .hero-chart .fc { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 6 5; stroke-linejoin: round; }
+  .hero-chart .band { fill: var(--accent); opacity: .14; }
+  .hero-chart .split { stroke: var(--accent-2); stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .hero-chart .lbl { fill: var(--muted); font: 500 11px var(--font-mono); }
+  .hero-chart .draw { animation: hcdraw 2.4s ease-out both; }
+  .hero-chart .fade { animation: hcfade 1s ease-out 1.6s both; }
+  @keyframes hcdraw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+  @keyframes hcfade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-chart .draw, .hero-chart .fade { animation: none; } }
+  .paper-mini h3 { font: 650 17px/1.35 var(--font-display); margin: 12px 0 8px; color: var(--text); }
+  .paper-mini .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .paper-mini .meta b { font: 700 22px var(--font-display); color: var(--accent); }
+  .tool-card { display: flex; gap: 14px; align-items: flex-start; }
+  .tool-card .sx-icon { margin: 0; flex: none; }
+  .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+</style>
+<!--sx:head-->
+<meta name="description" content="I research multi-view and quantum approaches to time-series forecasting, from urban PM2.5 to financial markets, and maintain TSF Hub , a free, hands-o.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Subham Kumar · Time-series research &amp; the TSF Hub">
+<meta property="og:description" content="I research multi-view and quantum approaches to time-series forecasting, from urban PM2.5 to financial markets, and maintain TSF Hub , a free, hands-o.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<!--/sx:head-->
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold text-blue-600">🤖 TSF Hub</div>
-                <div class="hidden md:flex space-x-6">
-                    <a href="index.html" class="nav-link">Home</a>
-                    <a href="models.html" class="nav-link">Model Library</a>
-                    <a href="forecast-simulator.html" class="nav-link">Simulator</a>
-                    <a href="comparison.html" class="nav-link">Compare</a>
-                    <a href="Concepts.html" class="nav-link">Concepts</a>
-                    <a href="time-series-plots.html" class="nav-link">Plots & Graphs</a>
-                </div>
-            </div>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
         </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
     </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
 
-    <!-- Hero Section (Redesigned) -->
-    <section id="home" class="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between gap-12">
-      <div class="flex-1 text-center md:text-left">
-        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
-          <span class="text-blue-600">AI-Powered</span> Time Series Forecasting Hub
-        </h1>
-        <p class="text-2xl text-gray-700 mb-8 max-w-2xl">
-          Discover, compare, and experiment with the latest forecasting models. Learn time series analysis with interactive tools, AI guidance, and real-world datasets.
-        </p>
-        <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
-          <a href="forecast-simulator.html" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold text-lg shadow hover:bg-blue-700 transition">🚀 Try the Simulator</a>
-          <a href="models.html" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg shadow border border-blue-600 hover:bg-blue-50 transition">📚 Browse Models</a>
+<main>
+  <!-- hero -->
+  <section class="sx-hero">
+    <div class="sx-wrap sx-hero__grid">
+      <div>
+        <div class="sx-hero__prompt"><b>~/subh700</b> $ whoami</div>
+        <h1 class="sx-h1">Subham <span class="sx-grad">Kumar</span></h1>
+        <div class="sx-typed" data-words='["PhD Scholar · multi-view time series","Forecasting air quality & markets","Building TSF Hub: 38 model guides","Full-stack ML engineer"]'>PhD Scholar · multi-view time series</div>
+        <p class="sx-lead" style="margin-top:18px">I research <b>multi-view</b> and <b>quantum</b> approaches to time-series forecasting, from urban PM2.5 to financial markets, and maintain <b>TSF Hub</b>, a free, hands-on guide to forecasting models.</p>
+        <div class="sx-hero__actions">
+          <a class="sx-btn sx-btn--primary" href="research.html">Read my research →</a>
+          <a class="sx-btn sx-btn--ghost" href="models.html">Explore <span data-count="models">38</span> models</a>
+          <a class="sx-btn sx-btn--ghost" href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar ↗</a>
+        </div>
+        <div class="sx-hero__stats">
+          <div class="sx-stat"><b>2</b><span>journal papers</span></div>
+          <div class="sx-stat"><b>49</b><span>citations · Scholar</span></div>
+          <div class="sx-stat"><b data-count="models">38</b><span>model guides</span></div>
+          <div class="sx-stat"><b>17</b><span>cities in my PM2.5 dataset</span></div>
         </div>
       </div>
-      <div class="flex-1 flex justify-center">
-        <!-- AI/Forecasting SVG Illustration -->
-        <svg width="320" height="240" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="40" width="300" height="180" rx="24" fill="#e0e7ff"/>
-          <polyline points="30,200 70,120 110,160 150,80 190,100 230,60 270,120 310,50" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="70" cy="120" r="10" fill="#6366f1"/>
-          <circle cx="150" cy="80" r="10" fill="#6366f1"/>
-          <circle cx="230" cy="60" r="10" fill="#6366f1"/>
-          <rect x="120" y="10" width="80" height="32" rx="16" fill="#6366f1"/>
-          <text x="160" y="32" text-anchor="middle" fill="white" font-size="18" font-family="sans-serif">AI</text>
-        </svg>
+      <div class="sx-card sx-chart-card" data-reveal>
+        <header><b>forecast.py</b><span>synthetic demo · seasonal series</span></header>
+        <svg class="hero-chart" id="hero-chart" viewBox="0 0 560 330" role="img" aria-label="Animated example forecast with a prediction interval"></svg>
+        <div class="sx-legend"><span><i style="background:var(--text)"></i>observed</span><span><i style="background:var(--accent)"></i>forecast</span><span><i style="background:var(--accent);opacity:.3"></i>80% interval</span></div>
       </div>
-    </section>
-<div class="container mx-auto px-6 pt-8">
-      <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8 rounded-lg shadow flex flex-col md:flex-row items-center justify-between">
+    </div>
+  </section>
+
+  <!-- research -->
+  <section class="sx-section" style="padding-top:40px">
+    <div class="sx-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
         <div>
-          <h2 class="text-xl font-bold text-blue-800 mb-1">🌟 Featured Dataset: Pollution-Data-17-indian-cites</h2>
-          <div class="text-gray-800 mb-1"><b>Domain:</b> Environment / Air Quality</div>
-          <div class="text-gray-700 mb-2">PM2.5 pollution data for 17 Indian cities, including preprocessed and raw datasets. Useful for urban air quality prediction and time series analysis.</div>
-          <div class="mt-2 flex flex-wrap gap-y-2">
-            <a href="https://github.com/subh700/Pollution-Data-17-indian-cites" class="text-blue-600 underline font-semibold mr-4" target="_blank">View on GitHub</a>
-            <a href="https://doi.org/10.1016/j.jclepro.2024.141259" class="text-green-700 underline font-semibold mr-4" target="_blank">Related Research Paper</a>
-            <a href="https://www.sciencedirect.com/science/article/pii/S0959652624007066?via%3Dihub" class="text-indigo-600 underline font-semibold mr-4" target="_blank">ScienceDirect Paper</a>
-            <a href="https://link.springer.com/article/10.1007/s10489-026-07359-y" class="text-purple-600 underline font-semibold" target="_blank">Springer Paper</a>
-          </div>
+          <span class="sx-eyebrow">Research</span>
+          <h2 class="sx-h2">Multi-view models for messy, real-world series</h2>
+          <p class="sx-lead">Published work on air-quality and univariate forecasting, with open data.</p>
         </div>
-        <div class="mt-4 md:mt-0 shrink-0">
-          <a href="forecast-simulator.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">Try in Simulator</a>
-        </div>
-    </div>
-</div>
-
-    <!-- Quick Links -->
-    <div class="container mx-auto px-6 pb-4">
-      <div class="flex flex-wrap justify-center gap-4 mb-8">
-        <a href="forecast-simulator.html" class="bg-green-100 text-green-800 px-5 py-2 rounded-lg font-semibold hover:bg-green-200 transition">🚀 Simulator</a>
-        <a href="Concepts.html" class="bg-blue-100 text-blue-800 px-5 py-2 rounded-lg font-semibold hover:bg-blue-200 transition">📖 Concepts</a>
-        <a href="comparison.html" class="bg-purple-100 text-purple-800 px-5 py-2 rounded-lg font-semibold hover:bg-purple-200 transition">📊 Compare Models</a>
-        <a href="models.html" class="bg-yellow-100 text-yellow-800 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-200 transition">📚 Model Library</a>
-        <a href="datasets-1000.csv" download class="bg-pink-100 text-pink-800 px-5 py-2 rounded-lg font-semibold hover:bg-pink-200 transition">🗂️ 1000+ Datasets (CSV)</a>
-        <a href="https://github.com/subh700/Pollution-Data-17-indian-cites" target="_blank" class="bg-gray-100 text-gray-800 px-5 py-2 rounded-lg font-semibold hover:bg-gray-200 transition">🌍 Community</a>
+        <a class="sx-btn sx-btn--ghost" href="research.html">All papers &amp; citations →</a>
+      </div>
+      <div class="sx-grid sx-grid--2" style="margin-top:28px">
+        <a class="sx-card paper-mini" href="research.html#mvgr2" data-reveal>
+          <div class="sx-chips"><span class="sx-chip sx-chip--violet">Applied Intelligence · 2026</span><span class="sx-chip">Time series</span></div>
+          <h3>Multi-view gradient residual reductive (MvGR2) model for univariate time series predictions</h3>
+          <p>V. Kumar, R. Singh, <b style="color:var(--accent)">S. Kumar</b> · Springer, vol. 56 (11)</p>
+          <div class="meta"><span>Newly published</span><span><b>0</b> citations</span></div>
+        </a>
+        <a class="sx-card paper-mini" href="research.html#mvs-cnn-bilstm" data-reveal>
+          <div class="sx-chips"><span class="sx-chip sx-chip--violet">J. Cleaner Production · 2024</span><span class="sx-chip sx-chip--amber">First author</span></div>
+          <h3>Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration prediction of India’s polluted cities</h3>
+          <p><b style="color:var(--accent)">S. Kumar</b>, V. Kumar · Elsevier, vol. 444</p>
+          <div class="meta"><span>Open dataset available</span><span><b>49</b> citations</span></div>
+        </a>
       </div>
     </div>
+  </section>
 
-    <!-- Why Use This Platform? -->
-    <section class="bg-white py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-8">Why Use AI Forecasting Hub?</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 class="text-xl font-semibold mb-2">🤖 AI-Powered Guidance</h3>
-            <p class="text-gray-700 mb-4">Get personalized model recommendations and troubleshooting tips from our built-in AI assistant.</p>
-            <h3 class="text-xl font-semibold mb-2">📊 Interactive Simulator</h3>
-            <p class="text-gray-700 mb-4">Experiment with real or synthetic data, tune model parameters, and visualize results instantly.</p>
-          </div>
-          <div>
-            <h3 class="text-xl font-semibold mb-2">📚 Comprehensive Model Library</h3>
-            <p class="text-gray-700 mb-4">Explore detailed pages for classical, machine learning, deep learning, and hybrid models.</p>
-            <h3 class="text-xl font-semibold mb-2">🗂️ 1000+ Datasets</h3>
-            <p class="text-gray-700 mb-4">Access a curated collection of public time series datasets for benchmarking and learning.</p>
+  <!-- hub -->
+  <section class="sx-section" id="hub">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">TSF Hub</span>
+      <h2 class="sx-h2">A field guide to forecasting models</h2>
+      <p class="sx-lead">Every model page covers the intuition, the maths, when to use it and working Python code. Start anywhere, or follow the <a class="sx-link" href="learn.html">learning path</a>.</p>
+      <div class="sx-grid sx-grid--3" style="margin-top:28px">
+<!--sx:families-->
+<a class="sx-card" href="models.html#classical" data-reveal><div class="sx-model__top"><span class="sx-chip">10 models</span></div><h3 class="sx-h3" style="margin-top:14px">Classical & statistical</h3><p>Linear, smoothing and state-space models with decades of theory behind them.</p><div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">ARIMA</span><span class="sx-chip sx-chip--plain">SARIMAX</span><span class="sx-chip sx-chip--plain">ETS</span><span class="sx-chip sx-chip--plain">Prophet</span></div></a>
+<a class="sx-card" href="models.html#ml" data-reveal><div class="sx-model__top"><span class="sx-chip">7 models</span></div><h3 class="sx-h3" style="margin-top:14px">Machine learning</h3><p>Tree ensembles, kernels and regularised regressions on engineered lag features.</p><div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">XGBoost</span><span class="sx-chip sx-chip--plain">LightGBM</span><span class="sx-chip sx-chip--plain">Random Forest</span><span class="sx-chip sx-chip--plain">SVR</span></div></a>
+<a class="sx-card" href="models.html#deep" data-reveal><div class="sx-model__top"><span class="sx-chip">9 models</span></div><h3 class="sx-h3" style="margin-top:14px">Deep learning</h3><p>Recurrent, convolutional and probabilistic neural forecasters.</p><div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">LSTM</span><span class="sx-chip sx-chip--plain">GRU</span><span class="sx-chip sx-chip--plain">TCN</span><span class="sx-chip sx-chip--plain">N-BEATS</span></div></a>
+<a class="sx-card" href="models.html#transformer" data-reveal><div class="sx-model__top"><span class="sx-chip sx-chip--violet">6 models</span></div><h3 class="sx-h3" style="margin-top:14px">Transformers</h3><p>Attention-based architectures built for long horizons.</p><div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">Transformer</span><span class="sx-chip sx-chip--plain">Informer</span><span class="sx-chip sx-chip--plain">PatchTST</span><span class="sx-chip sx-chip--plain">Temporal Fusion Transformer</span></div></a>
+<a class="sx-card" href="models.html#hybrid" data-reveal><div class="sx-model__top"><span class="sx-chip sx-chip--violet">6 models</span></div><h3 class="sx-h3" style="margin-top:14px">Hybrids & ensembles</h3><p>Pair a linear or decomposition model with a learner for the residuals.</p><div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">ARIMA-LSTM</span><span class="sx-chip sx-chip--plain">Prophet-XGBoost</span><span class="sx-chip sx-chip--plain">NeuralProphet</span><span class="sx-chip sx-chip--plain">WaveNet-RNN</span></div></a>
+<!--/sx:families-->
+        <a class="sx-card" href="multi-view.html" data-reveal style="background:linear-gradient(135deg,var(--accent-soft),transparent 70%)">
+          <div class="sx-model__top"><span class="sx-chip sx-chip--amber">New guide</span></div>
+          <h3 class="sx-h3" style="margin-top:14px">Multi-view learning</h3>
+          <p>How building several “views” of one series and fusing them can beat any single model, the idea behind my papers.</p>
+          <div class="sx-chips" style="margin-top:14px"><span class="sx-chip sx-chip--plain">Views</span><span class="sx-chip sx-chip--plain">Fusion</span><span class="sx-chip sx-chip--plain">Stacking</span></div>
+        </a>
+      </div>
+
+      <div class="sx-grid sx-grid--3" style="margin-top:18px">
+        <a class="sx-card tool-card" href="forecast-simulator.html" data-reveal>
+          <span class="sx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+          <div><h3 class="sx-h3">Forecast simulator</h3><p>Load sample or your own CSV data, pick a model, tune it and watch the forecast change.</p></div>
+        </a>
+        <a class="sx-card tool-card" href="comparison.html" data-reveal>
+          <span class="sx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+          <div><h3 class="sx-h3">Model comparison</h3><p>Accuracy, data needs, speed and interpretability side by side.</p></div>
+        </a>
+        <a class="sx-card tool-card" href="ai-recommender-assistant.html" data-reveal>
+          <span class="sx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.6 7.5 20 9 13.6 4 10l6.1-1.2z"/></svg></span>
+          <div><h3 class="sx-h3">AI recommender</h3><p>Describe your data and get a shortlist of models to try first.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section class="sx-section" id="projects">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Projects</span>
+      <h2 class="sx-h2">Things I’ve built</h2>
+      <p class="sx-lead">Open-source work across trading systems, datasets and research tooling.</p>
+      <div class="sx-grid sx-grid--2" style="margin-top:28px">
+        <a class="sx-card" href="https://github.com/subh700/All-in-one-mtech" data-reveal>
+          <div class="sx-chips"><span class="sx-chip sx-chip--amber">Trading</span><span class="sx-chip sx-chip--plain">Python</span></div>
+          <h3 class="sx-h3" style="margin-top:14px">Dhan Auto Trader</h3>
+          <p>Intraday auto-trading bot on DhanHQ v2: index options or stocks, five entry signals, trailing stop-loss and a daily loss limit.</p>
+        </a>
+        <a class="sx-card" href="https://github.com/subh700/Pollution-Data-17-indian-cites" data-reveal>
+          <div class="sx-chips"><span class="sx-chip">Dataset</span><span class="sx-chip sx-chip--plain">Air quality</span></div>
+          <h3 class="sx-h3" style="margin-top:14px">PM2.5 · 17 Indian cities</h3>
+          <p>Raw and preprocessed PM2.5 series behind my <i>Journal of Cleaner Production</i> paper, free to reuse.</p>
+        </a>
+        <a class="sx-card" href="https://github.com/subh700/Time-Series-Data-Preparation-Foundations-and-Modern-Practice" data-reveal>
+          <div class="sx-chips"><span class="sx-chip sx-chip--violet">Guide</span><span class="sx-chip sx-chip--plain">100+ scripts</span></div>
+          <h3 class="sx-h3" style="margin-top:14px">Time-Series Data Preparation</h3>
+          <p>A comprehensive guide to professional time-series preprocessing, with more than a hundred Python examples.</p>
+        </a>
+        <a class="sx-card" href="https://github.com/subh700/Mgcu_PhD_Thesis_formet" data-reveal>
+          <div class="sx-chips"><span class="sx-chip sx-chip--plain">LaTeX</span><span class="sx-chip sx-chip--plain">Template</span></div>
+          <h3 class="sx-h3" style="margin-top:14px">MGCU PhD thesis template</h3>
+          <p>A ready-to-use LaTeX template for PhD theses at Mahatma Gandhi Central University.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="sx-section" id="contact">
+    <div class="sx-wrap">
+      <div class="sx-callout contact" data-reveal>
+        <div>
+          <span class="sx-eyebrow">Get in touch</span>
+          <h2 class="sx-h2">Collaborations, questions or corrections</h2>
+          <p class="sx-lead">Spotted an error in a model guide, want to use the PM2.5 data, or interested in working together on time-series research? Email me.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a class="sx-btn sx-btn--primary" href="mailto:mlsubh700@gmail.com">✉ mlsubh700@gmail.com</a>
+          <div class="sx-chips" style="justify-content:flex-start">
+            <a class="sx-chip sx-chip--plain" href="https://github.com/subh700">GitHub</a>
+            <a class="sx-chip sx-chip--plain" href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Scholar</a>
+            <a class="sx-chip sx-chip--plain" href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+            <a class="sx-chip sx-chip--plain" href="https://www.linkedin.com/in/subham-kumar-046742138">LinkedIn</a>
+            <a class="sx-chip sx-chip--plain" href="https://twitter.com/subh7001">X</a>
+            <a class="sx-chip sx-chip--plain" href="https://dev.to/subham_kumar_71eea75db86e">dev.to</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- Getting Started Section -->
-    <section class="bg-blue-50 py-12">
-      <div class="container mx-auto px-6">
-        <h2 class="text-2xl font-bold text-blue-800 mb-6 text-center">Getting Started</h2>
-        <ol class="list-decimal list-inside text-lg text-gray-700 max-w-2xl mx-auto space-y-2">
-          <li>Browse <a href="Concepts.html" class="text-blue-600 underline">Concepts</a> to learn the basics of time series forecasting.</li>
-          <li>Try the <a href="forecast-simulator.html" class="text-blue-600 underline">Interactive Simulator</a> with sample or your own data.</li>
-          <li>Use the <a href="model-selector.html" class="text-blue-600 underline">AI Model Recommender</a> for personalized suggestions.</li>
-          <li>Compare models in the <a href="comparison.html" class="text-blue-600 underline">Comparison Table</a> and download code examples.</li>
-        </ol>
-      </div>
-    </section>
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
 
-    <!-- Featured Tutorials & Guides Section -->
-    <section class="bg-white py-12">
-      <div class="container mx-auto px-6">
-        <h2 class="text-2xl font-bold text-center mb-8">Featured Tutorials & Guides</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <a href="https://otexts.com/fpp3/" target="_blank" class="block bg-blue-50 p-6 rounded-lg shadow hover:bg-blue-100 transition">
-            <h3 class="font-semibold mb-2">Forecasting: Principles and Practice</h3>
-            <p class="text-gray-700">A comprehensive, free online book for all levels.</p>
-          </a>
-          <a href="https://machinelearningmastery.com/time-series-forecasting/" target="_blank" class="block bg-green-50 p-6 rounded-lg shadow hover:bg-green-100 transition">
-            <h3 class="font-semibold mb-2">Time Series Forecasting Tutorials</h3>
-            <p class="text-gray-700">Step-by-step guides for Python, R, and more.</p>
-          </a>
-          <a href="https://www.youtube.com/results?search_query=time+series+forecasting+tutorial" target="_blank" class="block bg-purple-50 p-6 rounded-lg shadow hover:bg-purple-100 transition">
-            <h3 class="font-semibold mb-2">Video Tutorials</h3>
-            <p class="text-gray-700">Watch practical walkthroughs and lectures on YouTube.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- What We Offer - Enhanced (dynamic) -->
-    <section class="bg-white py-16">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">What We Offer</h2>
-            <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
-                A structured resource for mastering time series analysis, now enhanced with AI-powered tools and interactive learning experiences.
-            </p>
-            <div id="offerings-container" class="grid md:grid-cols-3 gap-8"></div>
-        </div>
-    </section>
-
-    <!-- Quick Model Access (static) -->
-    <section class="bg-gray-50 py-16">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Popular Models</h2>
-            <div class="grid md:grid-cols-4 lg:grid-cols-6 gap-6">
-          <a href="ARIMA.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">📈</div>
-                    <div class="font-semibold">ARIMA</div>
-                </a>
-          <a href="LSTM.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">🧠</div>
-                    <div class="font-semibold">LSTM</div>
-                </a>
-          <a href="Prophet.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">🔮</div>
-                    <div class="font-semibold">Prophet</div>
-                </a>
-          <a href="ETS.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">📉</div>
-                    <div class="font-semibold">ETS</div>
-                </a>
-          <a href="SARIMAX.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">📊</div>
-                    <div class="font-semibold">SARIMAX</div>
-                </a>
-                <a href="holt_winters.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-                    <div class="text-3xl mb-2">❄️</div>
-                    <div class="font-semibold">Holt-Winters</div>
-                </a>
-          <a href="biLSTM.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🔁</div>
-            <div class="font-semibold">biLSTM</div>
-          </a>
-          <a href="biGRU.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🔂</div>
-            <div class="font-semibold">biGRU</div>
-          </a>
-          <a href="transformer.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">⚡</div>
-            <div class="font-semibold">Transformer</div>
-          </a>
-          <a href="wavenet.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🌊</div>
-            <div class="font-semibold">WaveNet</div>
-          </a>
-          <a href="patchtst.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧩</div>
-            <div class="font-semibold">PatchTST</div>
-          </a>
-          <a href="random_forest.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🌲</div>
-            <div class="font-semibold">Random Forest</div>
-          </a>
-          <a href="xgboost.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">📦</div>
-            <div class="font-semibold">XGBoost</div>
-          </a>
-          <a href="prophet_lstm.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Prophet-LSTM</div>
-          </a>
-          <a href="prophet_xgboost.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Prophet-XGBoost</div>
-          </a>
-          <a href="arima_lstm.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">ARIMA-LSTM</div>
-          </a>
-          <a href="arima_transformer.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">ARIMA-Transformer</div>
-          </a>
-          <a href="stacking_ensemble.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Stacking Ensemble</div>
-          </a>
-          <a href="deepar.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">DeepAR</div>
-          </a>
-          <a href="dssm.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">DSSM</div>
-          </a>
-          <a href="neural_prophet.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">NeuralProphet</div>
-          </a>
-          <a href="var.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">VAR</div>
-          </a>
-          <a href="MA.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">MA</div>
-          </a>
-          <a href="elastic_net.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Elastic Net</div>
-          </a>
-          <a href="svr.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">SVR</div>
-          </a>
-          <a href="kalman_filter.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Kalman Filter</div>
-          </a>
-          <a href="fedformer.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Fedformer</div>
-          </a>
-          <a href="autoformer.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">Autoformer</div>
-          </a>
-          <a href="wavenet_rnn_hybrid.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">wavenet_rnn_hybrid</div>
-          </a>
-          <a href="stacking_ensemble.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">stacking_ensemble</div>
-          </a>
-          <a href="arima_garch.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">arima_garch</div>
-          </a>
-          <a href="AR.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
-            <div class="text-3xl mb-2">🧬</div>
-            <div class="font-semibold">AR</div>
-          </a>
-        </div>
-        </div>
-    </section>
-
-    <!-- Ready to Dive In (dynamic) -->
-    <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-6">Ready to Dive In?</h2>
-            <p class="text-xl mb-8 max-w-3xl mx-auto">
-                Whether you're a student, a data scientist, or a researcher, our AI-enhanced model library has the information and tools you need to succeed in your forecasting projects.
-            </p>
-            <div id="cta-buttons-container" class="flex flex-wrap justify-center gap-4"></div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="bg-white py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12">How It Works</h2>
-        <div class="grid md:grid-cols-4 gap-8 text-center">
-          <div class="p-6 rounded-lg shadow-lg bg-blue-50">
-            <div class="text-3xl mb-2">🔍</div>
-            <h3 class="font-bold mb-2">1. Explore Concepts</h3>
-            <p class="text-gray-600">Learn the fundamentals of time series analysis and forecasting with beginner-friendly guides and infographics.</p>
-          </div>
-          <div class="p-6 rounded-lg shadow-lg bg-green-50">
-            <div class="text-3xl mb-2">🧪</div>
-            <h3 class="font-bold mb-2">2. Experiment in Simulator</h3>
-            <p class="text-gray-600">Try different models, tune parameters, and visualize results interactively with your own or sample data.</p>
-          </div>
-          <div class="p-6 rounded-lg shadow-lg bg-purple-50">
-            <div class="text-3xl mb-2">📊</div>
-            <h3 class="font-bold mb-2">3. Compare & Choose</h3>
-            <p class="text-gray-600">Use detailed comparison tables to select the best model for your needs and data characteristics.</p>
-          </div>
-          <div class="p-6 rounded-lg shadow-lg bg-yellow-50">
-            <div class="text-3xl mb-2">🚀</div>
-            <h3 class="font-bold mb-2">4. Apply & Learn</h3>
-            <p class="text-gray-600">Download code, datasets, and resources to apply forecasting in your own projects and research.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- References & Learning Section -->
-    <section class="bg-gray-50 py-12">
-      <div class="container mx-auto px-6">
-        <h2 class="text-2xl font-bold text-blue-800 mb-4">References & Learning</h2>
-        <ul class="list-disc pl-6 text-gray-800 space-y-1">
-          <li><a href="https://www.statsmodels.org/" class="text-blue-600 underline" target="_blank">statsmodels: Statistical Modeling in Python</a></li>
-          <li><a href="https://facebook.github.io/prophet/" class="text-blue-600 underline" target="_blank">Prophet: Forecasting at Scale</a></li>
-          <li><a href="https://keras.io/" class="text-blue-600 underline" target="_blank">Keras: Deep Learning for Humans</a></li>
-          <li><a href="https://scikit-learn.org/" class="text-blue-600 underline" target="_blank">scikit-learn: Machine Learning in Python</a></li>
-          <li><a href="https://github.com/subh700/Pollution-Data-17-indian-cites" class="text-blue-600 underline" target="_blank">Pollution-Data-17-indian-cites (PM2.5 Dataset)</a></li>
-          <li><a href="https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv" class="text-blue-600 underline" target="_blank">Air Passengers Dataset</a></li>
-          <li><a href="https://github.com/awesomedata/awesome-public-datasets#time-series-data" class="text-blue-600 underline" target="_blank">Awesome Public Datasets: Time Series</a></li>
-          <li><a href="https://otexts.com/fpp3/" class="text-blue-600 underline" target="_blank">Forecasting: Principles and Practice (Book)</a></li>
-          <li><a href="https://machinelearningmastery.com/time-series-forecasting/" class="text-blue-600 underline" target="_blank">Time Series Forecasting Tutorials (Machine Learning Mastery)</a></li>
-          <li><a href="https://www.analyticsvidhya.com/blog/2021/07/a-comprehensive-guide-to-time-series-analysis/" class="text-blue-600 underline" target="_blank">Comprehensive Guide to Time Series Analysis (Analytics Vidhya)</a></li>
-          <li><a href="https://www.sciencedirect.com/science/article/pii/S0959652624007066?via%3Dihub" class="text-blue-600 underline" target="_blank">ScienceDirect: Time Series Research Paper</a></li>
-          <li><a href="https://link.springer.com/article/10.1007/s10489-026-07359-y" class="text-blue-600 underline" target="_blank">Springer: Multi-view gradient residual reductive (MvGR2) model for univariate time series predictions</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Success Stories Section -->
-    <section class="bg-white py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-10">Success Stories</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-blue-50 p-6 rounded-lg shadow text-center">
-            <div class="text-4xl mb-2">👩‍🎓</div>
-            <p class="text-gray-700 italic mb-2">"This platform made time series forecasting finally click for me. The simulator and model library are a game changer!"</p>
-            <div class="font-bold text-blue-700">Aarti, Student</div>
-          </div>
-          <div class="bg-green-50 p-6 rounded-lg shadow text-center">
-            <div class="text-4xl mb-2">👨‍💻</div>
-            <p class="text-gray-700 italic mb-2">"I was able to benchmark models on real datasets and quickly find the best approach for my project. Highly recommended!"</p>
-            <div class="font-bold text-green-700">Rahul, Data Scientist</div>
-          </div>
-          <div class="bg-purple-50 p-6 rounded-lg shadow text-center">
-            <div class="text-4xl mb-2">👩‍🔬</div>
-            <p class="text-gray-700 italic mb-2">"The AI assistant and detailed guides helped me publish my first forecasting research paper. Thank you!"</p>
-            <div class="font-bold text-purple-700">Dr. Meera, Researcher</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="bg-gray-50 py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h2>
-        <div class="max-w-3xl mx-auto space-y-6">
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">What is time series forecasting?</h3>
-            <p class="text-gray-700">Time series forecasting is the process of using historical data to predict future values. It’s widely used in finance, weather, energy, and more.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">Do I need coding experience to use this platform?</h3>
-            <p class="text-gray-700">No! You can use the simulator and explore models without writing any code. For advanced users, Python code examples are provided.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">Can I upload my own data?</h3>
-            <p class="text-gray-700">Yes, the simulator allows you to upload your own CSV files or enter data manually for custom forecasting.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">How do I choose the right model?</h3>
-            <p class="text-gray-700">Use the AI Recommender or the comparison tables to get personalized suggestions based on your data and goals.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">Where can I get more help?</h3>
-            <p class="text-gray-700">Check the Concepts page, ask the AI Assistant, or contact us using the form below.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">How do I interpret forecast accuracy metrics (MAE, RMSE, MAPE, R²)?</h3>
-            <p class="text-gray-700">These metrics help you judge how well a model predicts future values. Lower MAE, RMSE, and MAPE mean better accuracy. R² (closer to 1) means the model explains more of the data’s variation. See the Concepts page for detailed explanations and examples.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">Can I use these models for multivariate time series?</h3>
-            <p class="text-gray-700">Yes, some models (like VAR, SARIMAX, LSTM, Transformer, and others) support multivariate forecasting. Check each model’s page for details and examples.</p>
-          </div>
-          <div class="bg-white p-6 rounded-lg shadow">
-            <h3 class="font-semibold text-blue-700 mb-2">What are the limitations of AI/ML models for forecasting?</h3>
-            <p class="text-gray-700">AI/ML models can be powerful but may require lots of data, careful tuning, and may not always be interpretable. They can overfit, struggle with rare events, or fail if the data distribution changes. Always validate results and compare with simpler models.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Feedback Section (Expanded) -->
-    <section class="bg-gray-50 py-16">
-      <div class="container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-6">Contact & Feedback</h2>
-        <p class="text-center text-lg text-gray-700 mb-8 max-w-2xl mx-auto">
-          Have a question, need support, or want to collaborate? We're here to help! Reach out using any of the options below.
-        </p>
-        <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow mb-8">
-          <form action="mailto:subh700454@gmail.com" method="POST" enctype="text/plain">
-            <div class="mb-4 relative">
-              <label class="block text-gray-700 font-semibold mb-2">Your Email</label>
-              <input type="password" id="email-input" name="email" class="w-full p-3 border rounded-lg pr-12" placeholder="you@example.com">
-              <button type="button" id="toggle-email-visibility" class="absolute right-3 top-10 text-gray-500 hover:text-blue-600 focus:outline-none" tabindex="-1">
-                <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-              </button>
-            </div>
-            <div class="mb-4">
-              <label class="block text-gray-700 font-semibold mb-2">Message</label>
-              <textarea name="message" rows="4" class="w-full p-3 border rounded-lg" placeholder="How can we help you?"></textarea>
-            </div>
-            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 font-bold w-full">Send Feedback</button>
-          </form>
-        </div>
-        <div class="max-w-xl mx-auto bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg shadow mb-8">
-          <h3 class="text-xl font-semibold text-blue-800 mb-2">Other Ways to Reach Us</h3>
-          <ul class="list-disc pl-6 text-gray-800 space-y-1">
-            <li>Email: <a href="mailto:subh700454@gmail.com" class="text-blue-600 underline">mlsubh700@gmail.com</a></li>
-            <li>GitHub Issues: <a href="https://github.com/subh700/Pollution-Data-17-indian-cites/issues" target="_blank" class="text-blue-600 underline">Report a bug or request a feature</a></li>
-            <li>Community: <a href="https://github.com/subh700/Pollution-Data-17-indian-cites/discussions" target="_blank" class="text-blue-600 underline">Join the Discussion</a> (or suggest a forum/Discord!)</li>
-          </ul>
-        </div>
-        <div class="max-w-xl mx-auto text-center text-gray-600 text-sm">
-          <p class="mb-2">We aim to respond to all messages within 48 hours. Your privacy is important—your contact details will never be shared.</p>
-          <p>Thank you for helping us improve the AI-Powered Time Series Forecasting Hub!</p>
-            </div>
-        </div>
-    </section>
-    <script>
-    // Email show/hide toggle for Contact & Feedback
-    const emailInput = document.getElementById('email-input');
-    const toggleBtn = document.getElementById('toggle-email-visibility');
-    const eyeIcon = document.getElementById('eye-icon');
-    if (toggleBtn && emailInput) {
-      toggleBtn.addEventListener('click', function() {
-        if (emailInput.type === 'password') {
-          emailInput.type = 'text';
-          eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" />`;
-        } else {
-          emailInput.type = 'password';
-          eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />`;
-        }
-      });
-    }
-    </script>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8">
-        <div class="container mx-auto px-6 text-center flex flex-col items-center justify-center">
-            <div class="flex items-center justify-center">
-                <p>&copy; 2025 AI-Powered Time Series Forecasting Hub. Enhanced with artificial intelligence for better learning experiences.</p>
-                <img src="https://github.com/subh700/TechGrafico/blob/master/images/logo.png?raw=true" alt="TechGrafico Logo" class="h-8 ml-4" />
-            </div>
-        </div>
-    </footer>
-
-    <script src="main.js"></script>
-    <script src="ai-features.js"></script>
+<script>
+/* hero chart: deterministic synthetic seasonal series + forecast band */
+(function () {
+  var svg = document.getElementById("hero-chart"); if (!svg) return;
+  var W = 560, H = 330, L = 34, R = 12, T = 18, B = 34, n = 96, split = 68;
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; }
+  var y = [];
+  for (var i = 0; i < n; i++) y.push(52 + i * 0.32 + 14 * Math.sin(i / 6) + 6 * Math.sin(i / 2.3) + rnd() * 9);
+  var fc = [], lo = [], hi = [];
+  for (var j = split - 1; j < n; j++) {
+    var base = 52 + j * 0.32 + 14 * Math.sin(j / 6) + 6 * Math.sin(j / 2.3), w = 4 + (j - split + 1) * 0.55;
+    fc.push([j, base]); lo.push([j, base - w]); hi.push([j, base + w]);
+  }
+  var min = 20, max = 110;
+  function X(i) { return L + (i / (n - 1)) * (W - L - R); }
+  function Y(v) { return T + (1 - (v - min) / (max - min)) * (H - T - B); }
+  function path(pts) { return pts.map(function (p, k) { return (k ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" "); }
+  var ns = "http://www.w3.org/2000/svg", out = '<g class="grid">';
+  for (var g = 0; g <= 4; g++) { var gy = T + g * (H - T - B) / 4; out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '"/>'; }
+  out += "</g>";
+  var obs = y.slice(0, split).map(function (v, k) { return [k, v]; });
+  var band = path(hi) + " " + lo.slice().reverse().map(function (p) { return "L" + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" ") + " Z";
+  out += '<path class="band fade" d="' + band + '"/>';
+  out += '<line class="split" x1="' + X(split - 1) + '" x2="' + X(split - 1) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+  out += '<text class="lbl" x="' + (X(split - 1) + 6) + '" y="' + (T + 12) + '">forecast →</text>';
+  out += '<path class="obs draw" id="hc-obs" d="' + path(obs) + '"/>';
+  out += '<path class="fc fade" d="' + path(fc) + '"/>';
+  ["t-60", "t-30", "now", "t+28"].forEach(function (t, k) { var xi = [8, 38, split - 1, n - 1][k]; out += '<text class="lbl" text-anchor="middle" x="' + X(xi) + '" y="' + (H - 12) + '">' + t + "</text>"; });
+  svg.innerHTML = out;
+  var p = document.getElementById("hc-obs"); if (p && p.getTotalLength) { var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.setProperty("--len", len); }
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-view learning for time series · TSF Hub</title>
+<style>
+  .mv .box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.4; }
+  .mv .box.acc { stroke: var(--accent); fill: var(--accent-soft); }
+  .mv .box.vio { stroke: var(--accent-3); fill: color-mix(in srgb, var(--accent-3) 10%, transparent); }
+  .mv .box.amb { stroke: var(--accent-2); fill: color-mix(in srgb, var(--accent-2) 10%, transparent); }
+  .mv text { fill: var(--text); font: 600 13px var(--font-sans); }
+  .mv text.s { fill: var(--muted); font: 500 11px var(--font-mono); }
+  .mv .wire { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+  .mv .flow { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 4 6; animation: mvflow 1.6s linear infinite; }
+  .mv .spark { fill: none; stroke: var(--text); stroke-width: 1.6; opacity: .8; }
+  @keyframes mvflow { to { stroke-dashoffset: -20; } }
+  @media (prefers-reduced-motion: reduce) { .mv .flow { animation: none; } }
+  .views .sx-card h3 { margin-top: 2px; }
+  .views code { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+  .refs li { margin-bottom: 10px; color: var(--text-2); line-height: 1.6; }
+</style>
+<!--sx:head-->
+<meta name="description" content="Multi-view learning trains on several complementary representations of the same data and fuses what each one learns.">
+<meta name="author" content="Subham Kumar">
+<meta property="og:title" content="Multi-view learning for time series">
+<meta property="og:description" content="Multi-view learning trains on several complementary representations of the same data and fuses what each one learns.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subh700.github.io/multi-view.html">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://subh700.github.io/multi-view.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("sx-theme")}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/site-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<!--/sx:head-->
+</head>
+<body>
+<!--sx:header-->
+<a class="sx-skip" href="#main">Skip to content</a>
+<div class="sx-progress" aria-hidden="true"></div>
+<header class="sx-header">
+  <div class="sx-header__in">
+    <a class="sx-brand" href="index.html" aria-label="Subham Kumar · TSF Hub home">
+      <span class="sx-brand__mark">SK</span>
+      <span>Subham Kumar<small>TSF Hub · time-series forecasting</small></span>
+    </a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="models.html">Models</a>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Learn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="learn.html">Learning path<span>From first plot to Transformers, step by step</span></a>
+          <a href="Concepts.html">Concepts<span>Stationarity, seasonality, decomposition, metrics</span></a>
+          <a href="multi-view.html">Multi-view learning<span>The idea behind my research models</span></a>
+          <a href="time-series-plots.html">Plots &amp; graphs<span>Every diagnostic plot, with code</span></a>
+        </div>
+      </div>
+      <div class="sx-drop">
+        <button class="sx-drop__btn" type="button" aria-expanded="false">Tools <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sx-drop__menu">
+          <a href="forecast-simulator.html">Forecast simulator<span>Tune models on your own data</span></a>
+          <a href="comparison.html">Model comparison<span>Accuracy, cost and data needs side by side</span></a>
+          <a href="ai-recommender-assistant.html">AI recommender<span>Get a model shortlist for your problem</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sx-tools">
+      <button class="sx-iconbtn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sx-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="sx-iconbtn sx-theme" type="button" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="sx-iconbtn sx-gh" href="https://github.com/subh700" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button class="sx-iconbtn sx-burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/sx:header-->
+<span id="main"></span>
+
+<main>
+  <section class="sx-hero" style="padding-bottom:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Guide · multi-view learning</span>
+      <h1 class="sx-h1" style="font-size:clamp(34px,5vw,54px)">One series, <span class="sx-grad">many views</span></h1>
+      <p class="sx-lead">Multi-view learning trains on several complementary representations of the same data and fuses what each one learns. For forecasting, that means looking at a single series as raw values, as changes, at several time scales and in frequency, then combining the results. It’s the idea behind my papers <a class="sx-link" href="research.html#mvs-cnn-bilstm">MvS CNN-BiLSTM</a> and <a class="sx-link" href="research.html#mvgr2">MvGR2</a>.</p>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:30px">
+    <div class="sx-wrap">
+      <div class="sx-card" style="padding:18px 18px 8px">
+        <svg class="sx-diagram mv" viewBox="0 0 1100 380" role="img" aria-label="Diagram: a series is turned into four views, each view is modelled, and a meta-learner fuses the view forecasts into one forecast">
+          <rect class="box" x="20" y="150" width="170" height="80" rx="14"/>
+          <text x="38" y="174">Time series</text>
+          <polyline class="spark" points="38,216 52,206 66,211 80,197 94,202 108,190 122,198 136,186 150,192 172,182"/>
+          <g>
+            <rect class="box acc" x="290" y="22" width="190" height="64" rx="12"/><text x="306" y="50">Raw lags</text><text class="s" x="306" y="70">y[t-1 … t-k]</text>
+            <rect class="box acc" x="290" y="112" width="190" height="64" rx="12"/><text x="306" y="140">Differences</text><text class="s" x="306" y="160">Δy, returns</text>
+            <rect class="box acc" x="290" y="202" width="190" height="64" rx="12"/><text x="306" y="230">Multi-scale stats</text><text class="s" x="306" y="250">rolling mean/std</text>
+            <rect class="box acc" x="290" y="292" width="190" height="64" rx="12"/><text x="306" y="320">Frequency / calendar</text><text class="s" x="306" y="340">FFT, hour, weekday</text>
+          </g>
+          <g>
+            <rect class="box vio" x="560" y="22" width="170" height="64" rx="12"/><text x="576" y="50">Model A</text><text class="s" x="576" y="70">e.g. CNN</text>
+            <rect class="box vio" x="560" y="112" width="170" height="64" rx="12"/><text x="576" y="140">Model B</text><text class="s" x="576" y="160">e.g. BiLSTM</text>
+            <rect class="box vio" x="560" y="202" width="170" height="64" rx="12"/><text x="576" y="230">Model C</text><text class="s" x="576" y="250">e.g. boosting</text>
+            <rect class="box vio" x="560" y="292" width="170" height="64" rx="12"/><text x="576" y="320">Model D</text><text class="s" x="576" y="340">e.g. linear</text>
+          </g>
+          <rect class="box amb" x="800" y="140" width="130" height="100" rx="14"/><text x="818" y="182">Fusion</text><text class="s" x="818" y="202">meta-learner</text><text class="s" x="818" y="220">(stacking)</text>
+          <rect class="box" x="975" y="160" width="105" height="60" rx="12"/><text x="990" y="188">Forecast</text><text class="s" x="990" y="206">ŷ[t+h]</text>
+          <path class="wire" d="M190 190 C240 190 240 54 290 54"/><path class="wire" d="M190 190 C240 190 240 144 290 144"/><path class="wire" d="M190 190 C240 190 240 234 290 234"/><path class="wire" d="M190 190 C240 190 240 324 290 324"/>
+          <path class="flow" d="M480 54 H560"/><path class="flow" d="M480 144 H560"/><path class="flow" d="M480 234 H560"/><path class="flow" d="M480 324 H560"/>
+          <path class="wire" d="M730 54 C770 54 765 175 800 175"/><path class="wire" d="M730 144 C770 144 765 182 800 182"/><path class="wire" d="M730 234 C770 234 765 198 800 198"/><path class="wire" d="M730 324 C770 324 765 205 800 205"/>
+          <path class="flow" d="M930 190 H975"/>
+        </svg>
+      </div>
+      <p class="sx-muted" style="font-size:14px;margin-top:10px">A general multi-view stacking pipeline. Real models choose their own views, base learners and fusion strategy.</p>
+    </div>
+  </section>
+
+  <section class="sx-section views" style="padding-top:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Step 1</span>
+      <h2 class="sx-h2">Build views that disagree in useful ways</h2>
+      <p class="sx-lead">A good view exposes structure the others hide. If two views always tell the same story, one of them is redundant.</p>
+      <div class="sx-grid sx-grid--3" style="margin-top:24px">
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Raw window</h3><p>The last <code>k</code> values as they are. Keeps level and shape, so it’s the natural input for sequence models.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Differences &amp; returns</h3><p><code>Δy</code> or percentage change removes the level and trend, so the model focuses on short-term dynamics. Standard for prices.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Multi-scale statistics</h3><p>Rolling means and volatility over short, medium and long windows, so slow drifts and fast shocks each get a voice.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Decomposition</h3><p>Trend, seasonal and residual components. Fit them causally, using only past data at each step, or the view leaks the future.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Frequency domain</h3><p>Fourier or wavelet coefficients of recent windows reveal periodicities that are hard to see in the raw series.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Context &amp; exogenous</h3><p>Calendar features and outside drivers such as weather (for PM2.5) or market indices (for stocks).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Step 2</span>
+      <h2 class="sx-h2">Fuse them: early, intermediate or late</h2>
+      <div style="overflow-x:auto;margin-top:22px">
+        <table class="sx-table">
+          <thead><tr><th>Strategy</th><th>How it works</th><th>Good for</th><th>Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td><b>Early fusion</b></td><td>Concatenate every view’s features and train one model.</td><td>Small feature sets; tree ensembles.</td><td>High dimension; one view can drown out the rest.</td></tr>
+            <tr><td><b>Intermediate fusion</b></td><td>A separate encoder per view (for example a CNN branch and a BiLSTM branch), merged inside the network.</td><td>Deep models that can learn interactions between views.</td><td>More parameters; needs more data.</td></tr>
+            <tr><td><b>Late fusion / stacking</b></td><td>One model per view; a meta-learner combines their out-of-fold forecasts.</td><td>Mixing very different models; seeing which view matters.</td><td>The meta-learner must train on out-of-fold predictions, or it overfits.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sx-grid sx-grid--3" style="margin-top:20px">
+        <div class="sx-card" data-reveal><h3 class="sx-h3">Why it helps</h3><p>Views carry complementary information, so errors from different views are partly uncorrelated and cancel when combined. That’s the same reason ensembles work.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">When it doesn’t</h3><p>Redundant views add cost without adding signal, and tiny datasets can’t support a model per view.</p></div>
+        <div class="sx-card" data-reveal><h3 class="sx-h3">The leakage rule</h3><p>Every view must be computed only from data available at forecast time. Rolling windows must look backwards; scalers fit on training data only.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:10px">
+    <div class="sx-wrap">
+      <span class="sx-eyebrow">Try it</span>
+      <h2 class="sx-h2">Multi-view stacking in 40 lines</h2>
+      <p class="sx-lead">A teaching sketch with pandas and scikit-learn, not the code from my papers. Three causal views, one gradient-boosting model per view, and a ridge meta-learner trained on out-of-fold forecasts.</p>
+      <div style="position:relative;margin-top:20px">
+<pre class="sx-code" id="mv-code"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> GradientBoostingRegressor
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> Ridge
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> TimeSeriesSplit
+
+<span class="k">def</span> <span class="n">make_views</span>(y: pd.Series, lags=<span class="n">24</span>):
+    <span class="c">"""Causal views of y, aligned with a one-step-ahead target."""</span>
+    d = y.diff()
+    views = {
+        <span class="s">"raw"</span>:   pd.concat({<span class="s">f"lag{k}"</span>: y.shift(k) <span class="k">for</span> k <span class="k">in</span> range(lags)}, axis=<span class="n">1</span>),
+        <span class="s">"diff"</span>:  pd.concat({<span class="s">f"d{k}"</span>: d.shift(k) <span class="k">for</span> k <span class="k">in</span> range(lags)}, axis=<span class="n">1</span>),
+        <span class="s">"scale"</span>: pd.concat({<span class="s">f"{s}{w}"</span>: getattr(y.rolling(w), s)()
+                            <span class="k">for</span> w <span class="k">in</span> (<span class="n">6</span>, <span class="n">24</span>, <span class="n">168</span>) <span class="k">for</span> s <span class="k">in</span> (<span class="s">"mean"</span>, <span class="s">"std"</span>)}, axis=<span class="n">1</span>),
+    }
+    frame = pd.concat({**views, <span class="s">"y"</span>: y.shift(-<span class="n">1</span>).to_frame(<span class="s">"next"</span>)}, axis=<span class="n">1</span>).dropna()
+    <span class="k">return</span> {v: frame[v].to_numpy() <span class="k">for</span> v <span class="k">in</span> views}, frame[<span class="s">"y"</span>][<span class="s">"next"</span>].to_numpy()
+
+<span class="k">def</span> <span class="n">fit_multiview</span>(X: dict, y: np.ndarray, n_splits=<span class="n">5</span>):
+    oof = np.full((len(y), len(X)), np.nan)          <span class="c"># out-of-fold forecasts per view</span>
+    <span class="k">for</span> tr, te <span class="k">in</span> TimeSeriesSplit(n_splits).split(y):
+        <span class="k">for</span> j, Xv <span class="k">in</span> enumerate(X.values()):
+            oof[te, j] = GradientBoostingRegressor().fit(Xv[tr], y[tr]).predict(Xv[te])
+    ok = ~np.isnan(oof).any(axis=<span class="n">1</span>)
+    meta = Ridge(alpha=<span class="n">1.0</span>).fit(oof[ok], y[ok])     <span class="c"># learns how much to trust each view</span>
+    base = {v: GradientBoostingRegressor().fit(Xv, y) <span class="k">for</span> v, Xv <span class="k">in</span> X.items()}
+    <span class="k">return</span> base, meta
+
+<span class="k">def</span> <span class="n">predict_multiview</span>(base, meta, X_new: dict):
+    <span class="k">return</span> meta.predict(np.column_stack([base[v].predict(X_new[v]) <span class="k">for</span> v <span class="k">in</span> base]))
+
+<span class="c"># usage: hourly PM2.5 series indexed by timestamp</span>
+y = pd.read_csv(<span class="s">"pm25.csv"</span>, parse_dates=[<span class="s">"date"</span>], index_col=<span class="s">"date"</span>)[<span class="s">"pm25"</span>]
+X, target = make_views(y)
+cut = int(len(target) * <span class="n">0.8</span>)                        <span class="c"># time-ordered split</span>
+base, meta = fit_multiview({v: a[:cut] <span class="k">for</span> v, a <span class="k">in</span> X.items()}, target[:cut])
+pred = predict_multiview(base, meta, {v: a[cut:] <span class="k">for</span> v, a <span class="k">in</span> X.items()})
+print(<span class="s">"MAE:"</span>, np.abs(pred - target[cut:]).mean().round(<span class="n">2</span>))
+print(<span class="s">"view weights:"</span>, dict(zip(X, meta.coef_.round(<span class="n">3</span>).tolist())))</pre>
+        <button class="sx-copy" type="button" data-copy="#mv-code">Copy code</button>
+      </div>
+      <p class="sx-muted" style="font-size:14px;margin-top:12px">Try it on the <a class="sx-link" href="https://github.com/subh700/Pollution-Data-17-indian-cites">PM2.5 dataset</a>. The <code>view weights</code> show how much the meta-learner trusts each view.</p>
+    </div>
+  </section>
+
+  <section class="sx-section" style="padding-top:10px">
+    <div class="sx-wrap sx-grid sx-grid--2" style="align-items:start">
+      <div class="sx-callout">
+        <span class="sx-eyebrow">In my research</span>
+        <h3 class="sx-h3" style="margin-top:10px">Where these ideas show up</h3>
+        <p style="color:var(--text-2);line-height:1.65"><b>MvS CNN-BiLSTM</b> (<i>J. Cleaner Production</i>, 2024) applies multi-view stacking with CNN and BiLSTM layers to urban PM2.5 prediction. <b>MvGR2</b> (<i>Applied Intelligence</i>, 2026) brings multi-view learning to univariate forecasting, with a focus on reducing forecast error.</p>
+        <a class="sx-btn sx-btn--ghost" href="research.html" style="margin-top:12px">See the papers →</a>
+      </div>
+      <div>
+        <span class="sx-eyebrow">Further reading</span>
+        <ol class="refs" style="padding-left:18px;margin-top:14px">
+          <li>Xu, C., Tao, D., &amp; Xu, C. (2013). A survey on multi-view learning. <i>arXiv:1304.5634</i>.</li>
+          <li>Zhao, J., Xie, X., Xu, X., &amp; Sun, S. (2017). Multi-view learning overview: Recent progress and new challenges. <i>Information Fusion, 38</i>, 43–54.</li>
+          <li>Wolpert, D. H. (1992). Stacked generalization. <i>Neural Networks, 5</i>(2), 241–259.</li>
+        </ol>
+        <div class="sx-chips" style="margin-top:14px"><a class="sx-chip" href="stacking_ensemble.html">Stacking ensemble</a><a class="sx-chip" href="biLSTM.html">BiLSTM</a><a class="sx-chip" href="tcn.html">TCN</a><a class="sx-chip" href="learn.html#metrics">Metrics</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--sx:footer-->
+<footer class="sx-footer">
+  <div class="sx-footer__in">
+    <div>
+      <a class="sx-brand" href="index.html"><span class="sx-brand__mark">SK</span><span>Subham Kumar<small>PhD Scholar · time series</small></span></a>
+      <p>Research on multi-view and quantum time-series models, and a free, open guide to 38 forecasting models.</p>
+    </div>
+    <div><h4>Learn</h4>
+      <a href="models.html">Model library</a><a href="learn.html">Learning path</a><a href="Concepts.html">Concepts</a><a href="multi-view.html">Multi-view learning</a><a href="time-series-plots.html">Plots &amp; graphs</a>
+    </div>
+    <div><h4>Tools</h4>
+      <a href="forecast-simulator.html">Forecast simulator</a><a href="comparison.html">Model comparison</a><a href="ai-recommender-assistant.html">AI recommender</a>
+    </div>
+    <div><h4>Research</h4>
+      <a href="research.html">Papers</a>
+      <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-8852-6436">ORCID</a>
+      <a href="https://github.com/subh700">GitHub</a>
+      <a href="mailto:mlsubh700@gmail.com">mlsubh700@gmail.com</a>
+    </div>
+  </div>
+  <div class="sx-footer__bar">
+    <span>© <span data-year>2026</span> Subham Kumar</span>
+    <span>Press <span class="sx-kbd">/</span> or <span class="sx-kbd">Ctrl K</span> to search</span>
+  </div>
+  <button class="sx-iconbtn sx-totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+</footer>
+<!--/sx:footer-->
+</body>
+</html>
