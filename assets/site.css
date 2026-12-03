@@ -310,7 +310,7 @@ body.sx-legacy .bg-gradient-to-br.from-blue-50, body.sx-legacy .bg-gradient-to-r
 .prose.max-w-none { max-width: none; }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { font: 700 clamp(22px, 2.4vw, 27px)/1.25 var(--font-display); letter-spacing: -.02em; color: var(--text); margin: 2.2em 0 .6em; padding-top: 1.1em; border-top: 1px solid var(--border); }
-.prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose > h2:first-child, .prose > :first-child > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .prose h3 { font: 650 19px/1.35 var(--font-display); color: var(--text); margin: 1.8em 0 .5em; }
 .prose h4 { font: 600 16px/1.4 var(--font-sans); color: var(--text); margin: 1.4em 0 .4em; }
 .prose p { margin: 0 0 1em; }
