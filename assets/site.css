@@ -305,6 +305,28 @@ body.sx-legacy td, body.sx-legacy th { border-color: var(--border) !important; }
 body.sx-legacy a:not([class]) { color: var(--link); }
 body.sx-legacy .bg-gradient-to-br.from-blue-50, body.sx-legacy .bg-gradient-to-r.from-blue-50 { background-image: none !important; }
 
+/* article typography for model pages (Tailwind's typography plugin was never loaded) */
+.prose { color: var(--text-2); font-size: 16.5px; line-height: 1.75; max-width: 76ch; }
+.prose.max-w-none { max-width: none; }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { font: 700 clamp(22px, 2.4vw, 27px)/1.25 var(--font-display); letter-spacing: -.02em; color: var(--text); margin: 2.2em 0 .6em; padding-top: 1.1em; border-top: 1px solid var(--border); }
+.prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose h3 { font: 650 19px/1.35 var(--font-display); color: var(--text); margin: 1.8em 0 .5em; }
+.prose h4 { font: 600 16px/1.4 var(--font-sans); color: var(--text); margin: 1.4em 0 .4em; }
+.prose p { margin: 0 0 1em; }
+.prose strong, .prose b { color: var(--text); font-weight: 650; }
+.prose ul, .prose ol { margin: .6em 0 1.2em; padding-left: 1.4em; }
+.prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+.prose li { margin: .35em 0; padding-left: .2em; }
+.prose li::marker { color: var(--accent); }
+.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose blockquote { border-left: 3px solid var(--accent); background: var(--accent-soft); margin: 1.4em 0; padding: .8em 1.1em; border-radius: 0 10px 10px 0; color: var(--text); }
+.prose pre { padding: 16px 18px; overflow-x: auto; font: 13px/1.65 var(--font-mono); margin: 1.2em 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 15px; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+.prose img { border-radius: 12px; }
+.prose hr { border: 0; height: 1px; background: var(--border); margin: 2em 0; }
+
 [data-theme="dark"] .bg-white { background-color: var(--surface) !important; }
 [data-theme="dark"] .bg-gray-50, [data-theme="dark"] .bg-slate-50 { background-color: var(--surface-2) !important; }
 [data-theme="dark"] .bg-gray-100, [data-theme="dark"] .bg-slate-100 { background-color: var(--surface-2) !important; }
